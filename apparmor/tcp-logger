@@ -39,7 +39,10 @@ profile tcp-logger {
 
     # Signals
     signal (receive),
+    # node re-raises SIGINT/SIGTERM to itself to exit; under aa-exec and
+    # systemd the process label is the stack "tcp-logger//&unconfined"
     signal (send) peer=tcp-logger,
+    signal (send) peer=tcp-logger//&unconfined,
 
     # Application source
     /opt/tcp-logger/ r,

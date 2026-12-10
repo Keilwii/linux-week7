@@ -43,6 +43,8 @@ run "node --check /opt/tcp-logger/server.js && echo syntax ok"
 run "ls -l /opt/tcp-logger/server.js"
 
 echo "== 04 without a profile"
+# on a re-run: load the current profile first so the old service can stop quickly
+[[ -f /etc/apparmor.d/tcp-logger ]] && install -m 644 "$REPO/apparmor/tcp-logger" /etc/apparmor.d/tcp-logger && apparmor_parser -r /etc/apparmor.d/tcp-logger
 systemctl stop tcp-logger.service 2>/dev/null || true
 step 04a-terminal1
 note "kalle@dev-kalle:~$ sudo -u tcplogger /usr/bin/node /opt/tcp-logger/server.js"
