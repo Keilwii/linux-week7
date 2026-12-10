@@ -148,7 +148,7 @@ run "sudo nft -f /etc/nftables.conf"
 run "sudo nft list chain inet firewall input"
 LOGF="$OUT/08c-nft-drop-log.txt"
 printf "kalle@dev-kalle:~\$ sudo journalctl -kf | grep --line-buffered 'NFT-DROP:'\n" > "$LOGF"
-timeout 90 journalctl -kf -n 0 | grep --line-buffered 'NFT-DROP:' | sed -E 's/ MAC=[^ ]*//' >> "$LOGF" &
+timeout 90 journalctl -kf -n 0 | grep --line-buffered 'NFT-DROP:' | sed -u -E 's/ MAC=[^ ]*//' >> "$LOGF" &
 sleep 2
 wait_b 14
 sleep 3
@@ -159,10 +159,14 @@ step 09-10-final
 install -m 755 "$REPO/nftables/final.conf" /etc/nftables.conf
 run "cat /etc/nftables.conf"
 run "sudo nft -c -f /etc/nftables.conf && echo syntax ok"
+install -D -m 644 "$REPO/nftables/nftables-override.conf" /etc/systemd/system/nftables.service.d/override.conf
+run "cat /etc/systemd/system/nftables.service.d/override.conf"
+run "sudo systemctl daemon-reload"
 run "sudo systemctl enable --now nftables"
 run "sudo systemctl reload nftables"
 run "systemctl status nftables --no-pager | head -8"
 run "systemctl cat nftables | grep -E '^(Exec|Before|Wants)'"
+run "sudo systemctl restart nftables && sudo nft list tables"
 step 10-final-ruleset
 run "sudo nft list table inet firewall"
 wait_b 15

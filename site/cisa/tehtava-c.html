@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 7 task C: two CISA KEV vulnerabilities</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <h1>Task C: CISA Known Exploited Vulnerabilities</h1>
+        <p>Two vulnerabilities from the
+           <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a>
+           (catalog version 2026.12.09, 1821 entries) that could very well be found on the Linux server of a Finnish company.
+           Both are marked in the catalog as used in ransomware campaigns.
+           <a href="../">Back to week 7</a></p>
+    </header>
+
+    <section>
+        <h2>1. CVE-2024-1086: Linux kernel nf_tables use-after-free</h2>
+        <p><strong>What it is.</strong> A use-after-free (double free) in the kernel's netfilter
+           <code>nf_tables</code> code, the same firewall subsystem that this week's nftables task uses.
+           <code>nft_verdict_init()</code> accepted a positive value as the drop error of a hook verdict, so a
+           <code>NF_DROP</code> could be treated as <code>NF_ACCEPT</code> and the packet was freed twice.
+           A local user, or a process that has been broken into (for example a web application running as
+           <code>www-data</code>), can use it to become root. It was not a remote hole by itself, but it is the
+           second step after an attacker gets any foothold. Almost every distribution kernel from 3.15 to 6.7 was
+           affected, and on Ubuntu and Debian an ordinary user can reach nf_tables through unprivileged user
+           namespaces.</p>
+        <p><strong>Why a Finnish company would have it.</strong> Every Ubuntu, Debian, RHEL or Rocky server that
+           ran an unpatched kernel in 2024 had it, including the typical web and application servers of small
+           Finnish companies. Servers that are rarely rebooted keep running the old kernel even after the update
+           package is installed.</p>
+        <div class="table-container"><table>
+            <tr><th>Fixed in the kernel</th><td>January 2024: mainline commit
+                <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f342de4e2f33e0e39165d8639387aa6c19dff660">f342de4e2f33</a>
+                (Linux 6.8-rc1), then the stable kernels and the distributions' kernel updates in February 2024.</td></tr>
+            <tr><th>Published (CVE / NVD)</th><td>31 January 2024</td></tr>
+            <tr><th>Exploitation</th><td>A public, working exploit ("Flipping Pages", by Notselwyn) was released in
+                late March 2024 and worked on most distribution kernels. CISA added it to KEV on
+                <strong>30 May 2024</strong> because of active exploitation (federal due date 20 June 2024), and it
+                is marked "Known" for ransomware use.</td></tr>
+            <tr><th>Severity</th><td>CVSS 3.1 7.8 (High), CWE-416</td></tr>
+            <tr><th>Fix for an admin</th><td>Install the distribution's kernel update and <strong>reboot</strong>
+                (or livepatch). Mitigation if that cannot be done right away: block unprivileged user namespaces
+                (Debian <code>kernel.unprivileged_userns_clone=0</code>, Ubuntu's AppArmor userns restriction) or blacklist the <code>nf_tables</code> module
+                when it is not used.</td></tr>
+        </table></div>
+        <p class="small">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-1086">NVD CVE-2024-1086</a>,
+           CISA KEV entry, the kernel commit above.</p>
+    </section>
+
+    <section>
+        <h2>2. CVE-2023-46604: Apache ActiveMQ OpenWire remote code execution</h2>
+        <p><strong>What it is.</strong> Apache ActiveMQ is a Java message broker that many companies run on Linux
+           servers between their own systems (integrations, ERP, web shops, logistics). Its OpenWire protocol
+           (TCP port 61616) deserialized class types sent by the client without checking them. An attacker who can
+           reach the port, without any password, can make the broker instantiate an arbitrary class from the
+           classpath, which in practice means loading a remote Spring XML file and running any shell command as the
+           ActiveMQ user. CVSS is 10.0 from Apache (9.8 NVD).</p>
+        <p><strong>Why a Finnish company would have it.</strong> ActiveMQ is a common, "install once and forget"
+           part of integration platforms. It often sits on a Linux VM where port 61616 has been opened too widely, and
+           internet scans (Shadowserver) counted thousands of exposed vulnerable brokers right after the disclosure.</p>
+        <div class="table-container"><table>
+            <tr><th>Fix released</th><td>Fixed versions 5.15.16, 5.16.7, 5.17.6 and 5.18.3 were released
+                before the disclosure, in October 2023.</td></tr>
+            <tr><th>Published</th><td>Apache advisory 25 October 2023, CVE / NVD 27 October 2023</td></tr>
+            <tr><th>Exploitation</th><td>Exploitation was seen already from <strong>27 October 2023</strong>
+                (HelloKitty ransomware, reported by Rapid7 and Arctic Wolf), later also by botnets and crypto miners.
+                CISA added it to KEV on <strong>2 November 2023</strong> (due date 23 November 2023) and it is marked
+                "Known" for ransomware use.</td></tr>
+            <tr><th>Severity</th><td>CVSS 3.1 10.0 (Apache) / 9.8 (NVD), CWE-502 deserialization of untrusted data</td></tr>
+            <tr><th>Fix for an admin</th><td>Upgrade both the brokers and the Java clients to a fixed version, and
+                never let 61616 be reachable from the internet; with nftables only allow the integration servers'
+                addresses, the same way this week's task allows port 8080 only from server B.</td></tr>
+        </table></div>
+        <p class="small">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-46604">NVD CVE-2023-46604</a>,
+           <a href="https://activemq.apache.org/security-advisories.data/CVE-2023-46604-announcement.txt">Apache advisory</a>,
+           CISA KEV entry.</p>
+    </section>
+</body>
+</html>

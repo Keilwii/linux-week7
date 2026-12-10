@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 7 task D: Node.js and nginx CVEs</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <h1>Task D: one Node.js and one nginx vulnerability</h1>
+        <p>Both are at most three years old (published after December 2023) and have a CVSS score above 8.
+           I chose them from cvedetails' product lists and checked the scores and dates against NVD, which is
+           where cvedetails gets its data, and against the vendors' own advisories.
+           <a href="../">Back to week 7</a></p>
+    </header>
+
+    <section>
+        <h2>Node.js: CVE-2024-27983, HTTP/2 server crash (CVSS 8.2)</h2>
+        <p>An attacker can crash any Node.js HTTP/2 server with just a few packets. The attacker sends HTTP/2
+           HEADERS with CONTINUATION frames and then abruptly closes the TCP connection while the server is still
+           processing those frames. Header data is left in nghttp2's memory, and a race condition in the
+           <code>Http2Session</code> destructor hits a failed assertion, which kills the whole Node.js process,
+           not just one connection. No authentication is needed, so every public service built on
+           <code>http2.createServer()</code> or <code>http2.createSecureServer()</code> could be taken down
+           remotely, again and again. It is part of the 2024 "HTTP/2 CONTINUATION flood" family of bugs that hit
+           many HTTP/2 implementations at the same time.</p>
+        <div class="table-container"><table>
+            <tr><th>CVSS</th><td>8.2 High (CVSS 3.0, HackerOne: AV:N/AC:L/PR:N/UI:N/C:N/I:L/A:H)</td></tr>
+            <tr><th>Affected</th><td>All active release lines at the time: Node.js 18.x, 20.x and 21.x</td></tr>
+            <tr><th>Fixed</th><td>3 April 2024 security release: Node.js 18.20.1, 20.12.1 and 21.7.2</td></tr>
+            <tr><th>Published</th><td>NVD 9 April 2024</td></tr>
+        </table></div>
+        <p class="small">Links: <a href="https://www.cvedetails.com/cve/CVE-2024-27983/">cvedetails</a>,
+           <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-27983">NVD</a>,
+           <a href="https://nodejs.org/en/blog/vulnerability/april-2024-security-releases">Node.js security release</a></p>
+    </section>
+
+    <section>
+        <h2>nginx: CVE-2026-42945, heap buffer overflow in the rewrite module (CVSS 9.2 / 8.1)</h2>
+        <p>A heap buffer overflow in <code>ngx_http_rewrite_module</code>, which is built into every nginx and used
+           by most configurations. It happens when a <code>rewrite</code> directive with an unnamed regex capture (<code>$1</code>,
+           <code>$2</code>) and a replacement containing a question mark is followed by another
+           <code>rewrite</code>, <code>if</code> or <code>set</code> directive. nginx calculates the size of the result
+           buffer wrongly (CWE-131), so a crafted HTTP request from an unauthenticated
+           attacker writes past the end of the buffer in the worker process. At minimum the worker crashes and
+           restarts (denial of service); where ASLR is disabled or can be bypassed, it can lead to remote code
+           execution as the nginx worker user. The bug had existed since nginx 0.6.27 (2008). The researchers who
+           found it published it under the name "NGINX Rift".</p>
+        <div class="table-container"><table>
+            <tr><th>CVSS</th><td>9.2 Critical (CVSS 4.0, F5) / 8.1 High (CVSS 3.1: AV:N/AC:H/PR:N/UI:N/C:H/I:H/A:H)</td></tr>
+            <tr><th>Affected</th><td>nginx open source 0.6.27 to 1.30.0, NGINX Plus R32 to R36, and products built on them (Ingress Controller, Gateway Fabric, NGINX App Protect)</td></tr>
+            <tr><th>Fixed</th><td>13 May 2026: nginx 1.31.0 (mainline) and 1.30.1 (stable)</td></tr>
+            <tr><th>Published</th><td>NVD and F5 advisory K000161019, 13 May 2026</td></tr>
+            <tr><th>My own server</th><td>Server A runs <code>nginx/1.28.3 (Ubuntu)</code>, package
+                <code>1.28.3-2ubuntu1.14</code>. The upstream version number is "vulnerable", but the package
+                changelog shows that Ubuntu backported the fix (<code>d/patches/cve-2026-42945.patch</code>), so the
+                server is patched. Checking the distribution changelog, not just the version number, is the right
+                way to verify this.</td></tr>
+        </table></div>
+        <p class="small">Links: <a href="https://www.cvedetails.com/cve/CVE-2026-42945/">cvedetails</a>,
+           <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42945">NVD</a>,
+           <a href="https://nginx.org/en/security_advisories.html">nginx security advisories</a>,
+           <a href="https://my.f5.com/manage/s/article/K000161019">F5 K000161019</a></p>
+    </section>
+</body>
+</html>
