@@ -1,0 +1,20 @@
+[Unit]
+Description=AppArmor protected Node.js TCP logger
+After=network.target apparmor.service
+Requires=apparmor.service
+ConditionSecurity=apparmor
+
+[Service]
+Type=simple
+User=tcplogger
+Group=tcplogger
+WorkingDirectory=/opt/tcp-logger
+AppArmorProfile=tcp-logger
+ExecStart=/usr/bin/node /opt/tcp-logger/server.js
+NoNewPrivileges=true
+CapabilityBoundingSet=
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

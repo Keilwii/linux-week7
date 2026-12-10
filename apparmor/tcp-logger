@@ -1,0 +1,51 @@
+#include <tunables/global>
+
+profile tcp-logger {
+    # Node.js executable
+    /usr/bin/node mixr,
+
+    # Runtime libraries and data
+    /usr/lib/** mr,
+    /lib/** mr,
+    /lib64/** mr,
+    /usr/share/nodejs/** r,
+    /usr/share/icu/** r,
+    /usr/share/zoneinfo/** r,
+    /etc/ld.so.cache r,
+    /etc/ld.so.preload r,
+    /etc/localtime r,
+    /etc/ssl/openssl.cnf r,
+    /etc/ssl/certs/** r,
+
+    # System information
+    /proc/meminfo r,
+    /proc/cpuinfo r,
+    /proc/stat r,
+    /proc/sys/kernel/random/boot_id r,
+    /proc/{self,[0-9]*}/{maps,status,stat,auxv,exe,cgroup,limits} r,
+    /sys/devices/system/cpu/** r,
+    /sys/fs/cgroup/** r,
+
+    # Devices and terminals
+    /dev/null rw,
+    /dev/urandom r,
+    /dev/random r,
+    /dev/tty rw,
+    /dev/pts/[0-9]* rw,
+
+    # Socket access
+    network inet stream,
+    network unix stream,
+
+    # Signals
+    signal (receive),
+    signal (send) peer=tcp-logger,
+
+    # Application source
+    /opt/tcp-logger/ r,
+    /opt/tcp-logger/server.js r,
+
+    # Only ordinary file writable by the application.
+    # Append-only is enforced separately by chattr +a.
+    /var/lib/tcp-logger/received.log w,
+}
