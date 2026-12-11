@@ -1,0 +1,8 @@
+kalle@dev-kalle:~$ findmnt -T /var/lib/tcp-logger/received.log
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/sda1 ext4   rw,relatime
+kalle@dev-kalle:~$ sudo chattr +a /var/lib/tcp-logger/received.log
+kalle@dev-kalle:~$ sudo lsattr /var/lib/tcp-logger/received.log
+-----a--------e------- /var/lib/tcp-logger/received.log
+kalle@dev-kalle:~$ grep -n 'received.log' /etc/apparmor.d/tcp-logger
+53:    /var/lib/tcp-logger/received.log w,

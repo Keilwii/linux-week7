@@ -1,0 +1,8 @@
+kalle@dev-kalle:~$ sudo conntrack -E -p tcp --dport 22 --src 95.216.189.103
+    [NEW] tcp      6 120 SYN_SENT src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 [UNREPLIED] src=46.62.229.94 dst=95.216.189.103 sport=22 dport=44150
+ [UPDATE] tcp      6 60 SYN_RECV src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 src=46.62.229.94 dst=95.216.189.103 sport=22 dport=44150
+ [UPDATE] tcp      6 120 FIN_WAIT src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 src=46.62.229.94 dst=95.216.189.103 sport=22 dport=44150 [ASSURED]
+ [UPDATE] tcp      6 60 CLOSE_WAIT src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 src=46.62.229.94 dst=95.216.189.103 sport=22 dport=44150 [ASSURED]
+ [UPDATE] tcp      6 30 LAST_ACK src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 src=46.62.229.94 dst=95.216.189.103 sport=22 dport=44150 [ASSURED]
+ [UPDATE] tcp      6 10 CLOSE src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 src=46.62.229.94 dst=95.216.189.103 sport=22 dport=44150 [ASSURED]
+conntrack v1.4.9 (conntrack-tools): 6 flow events have been shown.

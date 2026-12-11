@@ -1,0 +1,22 @@
+kalle@dev-kalle:~$ sudo systemctl daemon-reload
+kalle@dev-kalle:~$ sudo systemctl enable --now tcp-logger.service
+kalle@dev-kalle:~$ systemctl status tcp-logger.service --no-pager
+● tcp-logger.service - AppArmor protected Node.js TCP logger
+     Loaded: loaded (/etc/systemd/system/tcp-logger.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-11 07:43:30 UTC; 2s ago
+ Invocation: c22b0f4d11b74221a5e0543ed66f771d
+   Main PID: 866997 (node)
+      Tasks: 7 (limit: 8047)
+     Memory: 15.5M (peak: 16M)
+        CPU: 165ms
+     CGroup: /system.slice/tcp-logger.service
+             └─866997 /usr/bin/node /opt/tcp-logger/server.js
+
+Dec 11 07:43:30 dev-kalle systemd[1]: Started tcp-logger.service - AppArmor protected Node.js TCP logger.
+Dec 11 07:43:30 dev-kalle node[866997]: TCP logger listening on 127.0.0.1:31234
+kalle@dev-kalle:~$ sudo journalctl -u tcp-logger.service -b --no-pager | tail -5
+Dec 11 07:43:20 dev-kalle systemd[1]: Stopping tcp-logger.service - AppArmor protected Node.js TCP logger...
+Dec 11 07:43:20 dev-kalle systemd[1]: tcp-logger.service: Deactivated successfully.
+Dec 11 07:43:20 dev-kalle systemd[1]: Stopped tcp-logger.service - AppArmor protected Node.js TCP logger.
+Dec 11 07:43:30 dev-kalle systemd[1]: Started tcp-logger.service - AppArmor protected Node.js TCP logger.
+Dec 11 07:43:30 dev-kalle node[866997]: TCP logger listening on 127.0.0.1:31234

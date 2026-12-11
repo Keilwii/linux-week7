@@ -1,0 +1,40 @@
+kalle@dev-kalle:~$ python3 -m http.server 8080 --bind 46.62.229.94 --directory /tmp/firewall-test &   # started in another terminal
+kalle@dev-kalle:~$ systemctl is-active nginx
+active
+kalle@dev-kalle:~$ sudo ss -tulnp | grep -E ':(22|80|443|8080|9090) ' | awk '{print $1, $5, $7}'
+tcp 46.62.229.94:8080 users:(("python3",pid=868419,fd=3))
+tcp 0.0.0.0:443 users:(("nginx",pid=772071,fd=7),("nginx",pid=772070,fd=7),("nginx",pid=772069,fd=7),("nginx",pid=772068,fd=7),("nginx",pid=772067,fd=7))
+tcp 0.0.0.0:22 users:(("sshd",pid=772072,fd=3),("systemd",pid=1,fd=289))
+tcp 0.0.0.0:80 users:(("nginx",pid=772071,fd=5),("nginx",pid=772070,fd=5),("nginx",pid=772069,fd=5),("nginx",pid=772068,fd=5),("nginx",pid=772067,fd=5))
+tcp 127.0.0.1:8080 users:(("docker-proxy",pid=868311,fd=7))
+tcp [::]:443 users:(("nginx",pid=772071,fd=8),("nginx",pid=772070,fd=8),("nginx",pid=772069,fd=8),("nginx",pid=772068,fd=8),("nginx",pid=772067,fd=8))
+tcp [::]:22 users:(("sshd",pid=772072,fd=4),("systemd",pid=1,fd=290))
+tcp [::]:80 users:(("nginx",pid=772071,fd=6),("nginx",pid=772070,fd=6),("nginx",pid=772069,fd=6),("nginx",pid=772068,fd=6),("nginx",pid=772067,fd=6))
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib/python3.14/http/server.py", line 1432, in <module>
+    test(
+    ~~~~^
+        HandlerClass=handler_class,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        tls_password=tls_key_password,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/python3.14/http/server.py", line 1348, in test
+    server = ServerClass(addr, HandlerClass)
+  File "/usr/lib/python3.14/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 1419, in server_bind
+    return super().server_bind()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 148, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use

@@ -1,0 +1,22 @@
+kalle@dev-kalle:~$ sudo -u tcplogger aa-exec -p tcp-logger -- /usr/bin/node -e '
+    require("node:child_process").execFileSync(
+        "/usr/bin/id", {stdio: "inherit"}
+    );
+' 2>&1 | grep -vE '^ +at |^Node.js v|^$'
+<ref *1> node:child_process:955
+    throw err;
+    ^
+Error: spawnSync /usr/bin/id EACCES
+  errno: -13,
+  code: 'EACCES',
+  syscall: 'spawnSync /usr/bin/id',
+  path: '/usr/bin/id',
+  spawnargs: [],
+  error: [Circular *1],
+  status: null,
+  signal: null,
+  output: null,
+  pid: 0,
+  stdout: undefined,
+  stderr: undefined
+}

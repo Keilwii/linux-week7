@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="766" height="381" viewBox="0 0 766 381">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="766" height="381" rx="9" fill="#1b1f2a"/>
+<rect width="766" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="766" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="383" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft -c -f /etc/nftables.conf &amp;&amp; echo syntax ok</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve">syntax ok</text>
+<text x="14" y="91" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft -f /etc/nftables.conf</tspan></text>
+<text x="14" y="108" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft list chain inet firewall input</tspan></text>
+<text x="14" y="125" class="o" xml:space="preserve">table inet firewall {</text>
+<text x="14" y="142" class="o" xml:space="preserve">        chain input {</text>
+<text x="14" y="159" class="o" xml:space="preserve">                type filter hook input priority filter; policy drop;</text>
+<text x="14" y="176" class="o" xml:space="preserve">                iifname "lo" counter packets 0 bytes 0 accept</text>
+<text x="14" y="193" class="o" xml:space="preserve">                tcp dport 22 counter packets 1 bytes 164 accept</text>
+<text x="14" y="210" class="o" xml:space="preserve">                ct state established,related counter packets 0 bytes 0 accept</text>
+<text x="14" y="227" class="o" xml:space="preserve">                ct state invalid counter packets 0 bytes 0 drop</text>
+<text x="14" y="244" class="o" xml:space="preserve">                ip protocol icmp counter packets 0 bytes 0 accept</text>
+<text x="14" y="261" class="o" xml:space="preserve">                meta l4proto ipv6-icmp counter packets 0 bytes 0 accept</text>
+<text x="14" y="278" class="o" xml:space="preserve">                meta nfproto ipv4 udp sport 67 udp dport 68 counter packets 0 bytes 0 accept</text>
+<text x="14" y="295" class="o" xml:space="preserve">                meta nfproto ipv6 udp sport 547 udp dport 546 counter packets 0 bytes 0 accept</text>
+<text x="14" y="312" class="o" xml:space="preserve">                limit rate 5/second burst 10 packets log prefix "NFT-DROP: "</text>
+<text x="14" y="329" class="o" xml:space="preserve">                counter packets 0 bytes 0 drop</text>
+<text x="14" y="346" class="o" xml:space="preserve">        }</text>
+<text x="14" y="363" class="o" xml:space="preserve">}</text>
+</svg>

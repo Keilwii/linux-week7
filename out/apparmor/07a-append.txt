@@ -1,0 +1,16 @@
+kalle@dev-kalle:~$ sudo -u tcplogger aa-exec -p tcp-logger -- /usr/bin/node -e '
+    const fs = require("node:fs");
+    const fd = fs.openSync(
+        "/var/lib/tcp-logger/received.log",
+        fs.constants.O_WRONLY | fs.constants.O_APPEND
+    );
+    fs.writeSync(fd, "Append test\n");
+    fs.closeSync(fd);
+'
+kalle@dev-kalle:~$ sudo tail /var/lib/tcp-logger/received.log
+Hello world
+First line
+Second line
+Third line
+AppArmor protected message
+Append test

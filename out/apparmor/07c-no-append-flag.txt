@@ -1,0 +1,32 @@
+kalle@dev-kalle:~$ sudo -u tcplogger aa-exec -p tcp-logger -- /usr/bin/node -e '
+    const fs = require("node:fs");
+    fs.closeSync(fs.openSync(
+        "/var/lib/tcp-logger/received.log", fs.constants.O_WRONLY
+    ));
+' 2>&1 | grep -vE '^ +at |^Node.js v|^$'
+node:fs:560
+  return binding.open(
+                 ^
+Error: EPERM: operation not permitted, open '/var/lib/tcp-logger/received.log'
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'open',
+  path: '/var/lib/tcp-logger/received.log'
+}
+
+# same test without the AppArmor profile, the chattr +a attribute alone blocks it:
+kalle@dev-kalle:~$ sudo -u tcplogger /usr/bin/node -e '
+    const fs = require("node:fs");
+    fs.closeSync(fs.openSync(
+        "/var/lib/tcp-logger/received.log", fs.constants.O_WRONLY
+    ));
+' 2>&1 | grep -vE '^ +at |^Node.js v|^$'
+node:fs:560
+  return binding.open(
+                 ^
+Error: EPERM: operation not permitted, open '/var/lib/tcp-logger/received.log'
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'open',
+  path: '/var/lib/tcp-logger/received.log'
+}

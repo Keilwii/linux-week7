@@ -1,0 +1,5 @@
+kalle@kallebot:~$ curl --max-time 5 "http://$SERVER:8080/"
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0Firewall test server
+100    21  100    21    0     0   6348      0 --:--:-- --:--:-- --:--:--  7000

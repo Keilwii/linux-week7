@@ -1,0 +1,8 @@
+kalle@dev-kalle:~$ sudo nft -f /etc/nftables.conf
+kalle@dev-kalle:~$ sudo nft -a list chain inet firewall input | grep 'established,related'
+		ct state established,related counter packets 0 bytes 0 accept # handle 6
+kalle@dev-kalle:~$ TESTER=95.216.189.103; curl --max-time 5 http://$TESTER:8000/
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     25 100     25   0      0   8264      0                              0100     25 100     25   0      0   7974      0                              0100     25 100     25   0      0   7800      0                              0
+Connection tracking test

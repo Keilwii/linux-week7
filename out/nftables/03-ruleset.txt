@@ -1,0 +1,33 @@
+kalle@dev-kalle:~$ sudo nft -c -f /etc/nftables.conf && echo syntax ok
+syntax ok
+kalle@dev-kalle:~$ sudo nft -f /etc/nftables.conf
+kalle@dev-kalle:~$ sudo nft -a list table inet firewall
+table inet firewall { # handle 26
+	chain input { # handle 1
+		type filter hook input priority filter; policy drop;
+		iifname "lo" counter packets 0 bytes 0 accept # handle 4
+		tcp dport 22 counter packets 0 bytes 0 accept # handle 5
+		ct state established,related counter packets 0 bytes 0 accept # handle 6
+		ct state invalid counter packets 0 bytes 0 drop # handle 7
+		ip protocol icmp counter packets 0 bytes 0 accept # handle 8
+		meta l4proto ipv6-icmp counter packets 0 bytes 0 accept # handle 9
+		meta nfproto ipv4 udp sport 67 udp dport 68 counter packets 0 bytes 0 accept # handle 10
+		meta nfproto ipv6 udp sport 547 udp dport 546 counter packets 0 bytes 0 accept # handle 11
+		counter packets 0 bytes 0 drop # handle 12
+	}
+
+	chain forward { # handle 2
+		type filter hook forward priority filter; policy drop;
+		iifname "docker0" counter packets 0 bytes 0 accept # handle 13
+		oifname "docker0" ct state established,related counter packets 0 bytes 0 accept # handle 14
+	}
+
+	chain output { # handle 3
+		type filter hook output priority filter; policy accept;
+	}
+}
+kalle@dev-kalle:~$ sudo ss -ltn | grep -E ':(80|8080) '
+LISTEN 0      5       46.62.229.94:8080       0.0.0.0:*   
+LISTEN 0      511          0.0.0.0:80         0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:8080       0.0.0.0:*   
+LISTEN 0      511             [::]:80            [::]:*   

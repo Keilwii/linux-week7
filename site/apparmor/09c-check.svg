@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1063" height="381" viewBox="0 0 1063 381">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="1063" height="381" rx="9" fill="#1b1f2a"/>
+<rect width="1063" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="1063" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="532" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">PID=$(systemctl show -p MainPID --value tcp-logger.service); echo PID=$PID; sudo cat /proc/$PID/attr/current; ech</tspan></text>
+<text x="14" y="74" class="c" xml:space="preserve">o</text>
+<text x="14" y="91" class="o" xml:space="preserve">PID=866997</text>
+<text x="14" y="108" class="o" xml:space="preserve">tcp-logger//&amp;unconfined (enforce)</text>
+<text x="14" y="125" class="o" xml:space="preserve"></text>
+<text x="14" y="142" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo ss -ltnp 'sport = :31234'</tspan></text>
+<text x="14" y="159" class="o" xml:space="preserve">State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                           </text>
+<text x="14" y="176" class="o" xml:space="preserve">LISTEN 0      511        127.0.0.1:31234      0.0.0.0:*    users:(("node",pid=866997,fd=22))</text>
+<text x="14" y="193" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">printf 'systemd test\n' | nc -N 127.0.0.1 31234</tspan></text>
+<text x="14" y="210" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo tail /var/lib/tcp-logger/received.log</tspan></text>
+<text x="14" y="227" class="o" xml:space="preserve">Hello world</text>
+<text x="14" y="244" class="o" xml:space="preserve">First line</text>
+<text x="14" y="261" class="o" xml:space="preserve">Second line</text>
+<text x="14" y="278" class="o" xml:space="preserve">Third line</text>
+<text x="14" y="295" class="o" xml:space="preserve">AppArmor protected message</text>
+<text x="14" y="312" class="o" xml:space="preserve">Append test</text>
+<text x="14" y="329" class="o" xml:space="preserve">systemd test</text>
+<text x="14" y="346" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo lsattr /var/lib/tcp-logger/received.log</tspan></text>
+<text x="14" y="363" class="o" xml:space="preserve">-----a--------e------- /var/lib/tcp-logger/received.log</text>
+</svg>

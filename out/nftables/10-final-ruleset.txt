@@ -1,0 +1,29 @@
+kalle@dev-kalle:~$ sudo nft list table inet firewall
+table inet firewall {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" counter packets 0 bytes 0 accept
+		tcp dport 22 counter packets 0 bytes 0 accept
+		ct state established,related counter packets 0 bytes 0 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		meta l4proto icmp counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp counter packets 0 bytes 0 accept
+		meta nfproto ipv4 udp sport 67 udp dport 68 counter packets 0 bytes 0 accept
+		meta nfproto ipv6 udp sport 547 udp dport 546 counter packets 0 bytes 0 accept
+		tcp dport { 80, 443 } counter packets 0 bytes 0 accept
+		ip saddr 95.216.189.103 tcp dport 8080 counter packets 0 bytes 0 accept
+		ip saddr 95.216.189.103 tcp dport 3306 counter packets 0 bytes 0 accept
+		limit rate 5/second burst 10 packets log prefix "NFT-DROP: "
+		counter packets 0 bytes 0 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		iifname "docker0" counter packets 0 bytes 0 accept
+		oifname "docker0" ct state established,related counter packets 0 bytes 0 accept
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}

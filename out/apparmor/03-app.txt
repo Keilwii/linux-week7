@@ -1,0 +1,6 @@
+kalle@dev-kalle:~$ sudo chown root:root /opt/tcp-logger/server.js
+kalle@dev-kalle:~$ sudo chmod 644 /opt/tcp-logger/server.js
+kalle@dev-kalle:~$ node --check /opt/tcp-logger/server.js && echo syntax ok
+syntax ok
+kalle@dev-kalle:~$ ls -l /opt/tcp-logger/server.js
+-rw-r--r-- 1 root root 1443 Dec 11 07:43 /opt/tcp-logger/server.js

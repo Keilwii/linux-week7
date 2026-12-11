@@ -1,0 +1,35 @@
+kalle@kallebot:~$ ping -c 4 "$SERVER"
+PING 46.62.229.94 (46.62.229.94) 56(84) bytes of data.
+64 bytes from 46.62.229.94: icmp_seq=1 ttl=56 time=1.73 ms
+64 bytes from 46.62.229.94: icmp_seq=2 ttl=56 time=0.765 ms
+64 bytes from 46.62.229.94: icmp_seq=3 ttl=56 time=0.682 ms
+64 bytes from 46.62.229.94: icmp_seq=4 ttl=56 time=0.684 ms
+
+--- 46.62.229.94 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3100ms
+rtt min/avg/max/mdev = 0.682/0.964/1.728/0.441 ms
+kalle@kallebot:~$ nc -vz -w 3 "$SERVER" 22
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+Ncat: Connected to 46.62.229.94:22.
+Ncat: 0 bytes sent, 0 bytes received in 0.01 seconds.
+kalle@kallebot:~$ nmap -Pn -p 22,80,8080,9090 "$SERVER"
+Starting Nmap 7.92 ( https://nmap.org ) at 2026-12-11 07:45 UTC
+Nmap scan report for static.94.229.62.46.clients.your-server.de (46.62.229.94)
+Host is up (0.00098s latency).
+
+PORT     STATE    SERVICE
+22/tcp   open     ssh
+80/tcp   filtered http
+8080/tcp filtered http-proxy
+9090/tcp filtered zeus-admin
+
+Nmap done: 1 IP address (1 host up) scanned in 1.29 seconds
+kalle@kallebot:~$ nmap -Pn -p 1-1000 --max-retries 1 --host-timeout 60s "$SERVER"
+Starting Nmap 7.92 ( https://nmap.org ) at 2026-12-11 07:45 UTC
+Nmap scan report for static.94.229.62.46.clients.your-server.de (46.62.229.94)
+Host is up (0.00088s latency).
+Not shown: 999 filtered tcp ports (no-response)
+PORT   STATE SERVICE
+22/tcp open  ssh
+
+Nmap done: 1 IP address (1 host up) scanned in 4.33 seconds

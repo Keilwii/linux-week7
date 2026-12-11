@@ -1,0 +1,16 @@
+kalle@dev-kalle:~$ sudo nft list chain inet firewall input
+table inet firewall {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" counter packets 0 bytes 0 accept
+		tcp dport 22 counter packets 139 bytes 22500 accept
+		ct state established,related counter packets 3 bytes 252 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		ip protocol icmp counter packets 1 bytes 84 accept
+		meta l4proto ipv6-icmp counter packets 0 bytes 0 accept
+		meta nfproto ipv4 udp sport 67 udp dport 68 counter packets 0 bytes 0 accept
+		meta nfproto ipv6 udp sport 547 udp dport 546 counter packets 0 bytes 0 accept
+		limit rate 5/second burst 10 packets log prefix "NFT-DROP: "
+		counter packets 2013 bytes 120652 drop
+	}
+}

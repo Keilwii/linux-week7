@@ -1,0 +1,17 @@
+kalle@dev-kalle:~$ sudo nft insert rule inet firewall input tcp dport 80 counter accept
+kalle@dev-kalle:~$ sudo nft -a list chain inet firewall input
+table inet firewall {
+	chain input { # handle 1
+		type filter hook input priority filter; policy drop;
+		tcp dport 80 counter packets 7 bytes 448 accept # handle 15
+		iifname "lo" counter packets 0 bytes 0 accept # handle 4
+		tcp dport 22 counter packets 161 bytes 27466 accept # handle 5
+		ct state established,related counter packets 3 bytes 252 accept # handle 6
+		ct state invalid counter packets 0 bytes 0 drop # handle 7
+		ip protocol icmp counter packets 1 bytes 84 accept # handle 8
+		meta l4proto ipv6-icmp counter packets 0 bytes 0 accept # handle 9
+		meta nfproto ipv4 udp sport 67 udp dport 68 counter packets 0 bytes 0 accept # handle 10
+		meta nfproto ipv6 udp sport 547 udp dport 546 counter packets 0 bytes 0 accept # handle 11
+		counter packets 11 bytes 636 drop # handle 12
+	}
+}

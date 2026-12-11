@@ -1,0 +1,9 @@
+kalle@dev-kalle:~$ sudo tcpdump -ni eth0 "host 95.216.189.103 and tcp port 8080"
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+07:44:56.762642 IP 95.216.189.103.53134 > 46.62.229.94.8080: Flags [S], seq 520278626, win 64240, options [mss 1460,sackOK,TS val 1018204703 ecr 0,nop,wscale 7], length 0
+07:44:56.762747 IP 46.62.229.94.8080 > 95.216.189.103.53134: Flags [R.], seq 0, ack 520278627, win 0, length 0
+
+2 packets captured
+2 packets received by filter
+0 packets dropped by kernel

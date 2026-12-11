@@ -1,0 +1,5 @@
+kalle@dev-kalle:~$ sudo apparmor_parser -r /etc/apparmor.d/tcp-logger
+kalle@dev-kalle:~$ sudo aa-status | grep tcp-logger
+   tcp-logger
+kalle@dev-kalle:~$ sudo grep tcp-logger /sys/kernel/security/apparmor/profiles
+tcp-logger (enforce)

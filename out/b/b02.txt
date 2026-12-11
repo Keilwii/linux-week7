@@ -1,0 +1,23 @@
+kalle@kallebot:~$ ping -c 4 "$SERVER"
+PING 46.62.229.94 (46.62.229.94) 56(84) bytes of data.
+64 bytes from 46.62.229.94: icmp_seq=1 ttl=56 time=0.828 ms
+64 bytes from 46.62.229.94: icmp_seq=2 ttl=56 time=0.644 ms
+64 bytes from 46.62.229.94: icmp_seq=3 ttl=56 time=0.780 ms
+64 bytes from 46.62.229.94: icmp_seq=4 ttl=56 time=0.783 ms
+
+--- 46.62.229.94 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3151ms
+rtt min/avg/max/mdev = 0.644/0.758/0.828/0.068 ms
+kalle@kallebot:~$ nmap -Pn -p 22,80,443,8080,9090 "$SERVER"
+Starting Nmap 7.92 ( https://nmap.org ) at 2026-12-11 07:44 UTC
+Nmap scan report for static.94.229.62.46.clients.your-server.de (46.62.229.94)
+Host is up (0.00087s latency).
+
+PORT     STATE    SERVICE
+22/tcp   open     ssh
+80/tcp   filtered http
+443/tcp  filtered https
+8080/tcp filtered http-proxy
+9090/tcp filtered zeus-admin
+
+Nmap done: 1 IP address (1 host up) scanned in 1.32 seconds

@@ -1,0 +1,94 @@
+kalle@dev-kalle:~$ cat /etc/nftables.conf
+#!/usr/sbin/nft -f
+# Server A (dev-kalle, 46.62.229.94): final firewall, week 7 section 10.
+# Loaded at boot by nftables.service. Only this table is replaced on reload,
+# Docker's and fail2ban's own tables are not touched.
+
+define SERVER_B = 95.216.189.103
+
+table inet firewall
+delete table inet firewall
+
+table inet firewall {
+    chain input {
+        type filter hook input priority 0; policy drop;
+
+        # loopback (nginx -> gunicorn/docker-proxy/mariadb on this machine)
+        iifname "lo" counter accept
+
+        # SSH from everywhere, IPv4 and IPv6, before the invalid-state drop
+        tcp dport 22 counter accept
+
+        ct state established,related counter accept
+        ct state invalid counter drop
+
+        meta l4proto icmp counter accept
+        meta l4proto ipv6-icmp counter accept
+
+        # DHCP replies
+        meta nfproto ipv4 udp sport 67 udp dport 68 counter accept
+        meta nfproto ipv6 udp sport 547 udp dport 546 counter accept
+
+        # web from everywhere, IPv4 and IPv6
+        tcp dport { 80, 443 } counter accept
+
+        # test web server on 8080 only from server B
+        ip saddr $SERVER_B tcp dport 8080 counter accept
+
+        # week 4: MariaDB replication, only server B (was a ufw rule before)
+        ip saddr $SERVER_B tcp dport 3306 counter accept
+
+        # everything else: log at most 5/s and drop
+        limit rate 5/second burst 10 packets log prefix "NFT-DROP: "
+        counter drop
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+        # only the Docker bridge (SearXNG container) is forwarded
+        iifname "docker0" counter accept
+        oifname "docker0" ct state established,related counter accept
+    }
+
+    chain output {
+        type filter hook output priority 0; policy accept;
+    }
+}
+kalle@dev-kalle:~$ sudo nft -c -f /etc/nftables.conf && echo syntax ok
+syntax ok
+kalle@dev-kalle:~$ cat /etc/systemd/system/nftables.service.d/override.conf
+# /etc/systemd/system/nftables.service.d/override.conf
+# Ubuntu's nftables.service runs "nft flush ruleset" on stop/restart, which would also
+# wipe Docker's NAT rules (week 6 SearXNG) and fail2ban's table. Remove only our own table.
+[Service]
+ExecStop=
+ExecStop=/usr/sbin/nft delete table inet firewall
+kalle@dev-kalle:~$ sudo systemctl daemon-reload
+kalle@dev-kalle:~$ sudo systemctl enable --now nftables
+Created symlink '/etc/systemd/system/sysinit.target.wants/nftables.service' → '/usr/lib/systemd/system/nftables.service'.
+kalle@dev-kalle:~$ sudo systemctl reload nftables
+kalle@dev-kalle:~$ systemctl status nftables --no-pager | head -8
+● nftables.service - nftables
+     Loaded: loaded (/usr/lib/systemd/system/nftables.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system/nftables.service.d
+             └─override.conf
+     Active: active (exited) since Fri 2026-12-11 07:45:46 UTC; 99ms ago
+ Invocation: 6d676ec2971b4e55b41b36edc733c4e9
+       Docs: man:nft(8)
+             http://wiki.nftables.org
+kalle@dev-kalle:~$ systemctl cat nftables | grep -E '^(Exec|Before|Wants)'
+Wants=network-pre.target
+Before=network-pre.target shutdown.target
+ExecStart=/usr/sbin/nft -f /etc/nftables.conf
+ExecReload=/usr/sbin/nft -f /etc/nftables.conf
+ExecStop=/usr/sbin/nft flush ruleset
+ExecStop=
+ExecStop=/usr/sbin/nft delete table inet firewall
+kalle@dev-kalle:~$ sudo systemctl restart nftables && sudo nft list tables
+table ip nat
+table ip filter
+table inet f2b-table
+table ip6 nat
+table ip6 filter
+table ip raw
+table inet firewall

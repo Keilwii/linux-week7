@@ -1,0 +1,7 @@
+# the same read, /tmp and exec tests WITHOUT the profile (only normal permissions + chattr +a)
+kalle@dev-kalle:~$ sudo -u tcplogger /usr/bin/node -e 'console.log(require("node:fs").readFileSync("/var/lib/tcp-logger/received.log","utf8").split("\n")[0])'
+Hello world
+kalle@dev-kalle:~$ sudo -u tcplogger /usr/bin/node -e 'console.log(require("node:fs").readFileSync("/etc/passwd","utf8").split("\n")[0])'
+root:x:0:0:root:/root:/bin/bash
+kalle@dev-kalle:~$ sudo -u tcplogger /usr/bin/node -e 'require("node:child_process").execFileSync("/usr/bin/id",{stdio:"inherit"})'
+uid=993(tcplogger) gid=980(tcplogger) groups=980(tcplogger)

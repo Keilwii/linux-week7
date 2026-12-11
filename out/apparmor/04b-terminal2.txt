@@ -1,0 +1,7 @@
+kalle@dev-kalle:~$ printf 'Hello world\n' | nc -N 127.0.0.1 31234
+kalle@dev-kalle:~$ printf 'First line\nSecond line\nThird line\n' | nc -N 127.0.0.1 31234
+kalle@dev-kalle:~$ sudo cat /var/lib/tcp-logger/received.log
+Hello world
+First line
+Second line
+Third line

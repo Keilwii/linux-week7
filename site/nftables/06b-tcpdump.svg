@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1063" height="228" viewBox="0 0 1063 228">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="1063" height="228" rx="9" fill="#1b1f2a"/>
+<rect width="1063" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="1063" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="532" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A) - terminal 2</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo tcpdump -ni eth0 "host 95.216.189.103 and tcp port 8080"</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve">tcpdump: verbose output suppressed, use -v[v]... for full protocol decode</text>
+<text x="14" y="91" class="o" xml:space="preserve">listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes</text>
+<text x="14" y="108" class="o" xml:space="preserve">07:44:56.762642 IP 95.216.189.103.53134 &gt; 46.62.229.94.8080: Flags [S], seq 520278626, win 64240, options [mss 1460,sackOK,TS val 10</text>
+<text x="14" y="125" class="o" xml:space="preserve">18204703 ecr 0,nop,wscale 7], length 0</text>
+<text x="14" y="142" class="o" xml:space="preserve">07:44:56.762747 IP 46.62.229.94.8080 &gt; 95.216.189.103.53134: Flags [R.], seq 0, ack 520278627, win 0, length 0</text>
+<text x="14" y="159" class="o" xml:space="preserve"></text>
+<text x="14" y="176" class="o" xml:space="preserve">2 packets captured</text>
+<text x="14" y="193" class="o" xml:space="preserve">2 packets received by filter</text>
+<text x="14" y="210" class="o" xml:space="preserve">0 packets dropped by kernel</text>
+</svg>

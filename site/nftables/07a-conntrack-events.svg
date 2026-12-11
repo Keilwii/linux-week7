@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1063" height="296" viewBox="0 0 1063 296">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="1063" height="296" rx="9" fill="#1b1f2a"/>
+<rect width="1063" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="1063" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="532" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A) - terminal 2</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo conntrack -E -p tcp --dport 22 --src 95.216.189.103</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve">    [NEW] tcp      6 120 SYN_SENT src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 [UNREPLIED] src=46.62.229.94 dst=95.216.1</text>
+<text x="14" y="91" class="o" xml:space="preserve">89.103 sport=22 dport=44150</text>
+<text x="14" y="108" class="o" xml:space="preserve"> [UPDATE] tcp      6 60 SYN_RECV src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 src=46.62.229.94 dst=95.216.189.103 sport=</text>
+<text x="14" y="125" class="o" xml:space="preserve">22 dport=44150</text>
+<text x="14" y="142" class="o" xml:space="preserve"> [UPDATE] tcp      6 120 FIN_WAIT src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 src=46.62.229.94 dst=95.216.189.103 sport</text>
+<text x="14" y="159" class="o" xml:space="preserve">=22 dport=44150 [ASSURED]</text>
+<text x="14" y="176" class="o" xml:space="preserve"> [UPDATE] tcp      6 60 CLOSE_WAIT src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 src=46.62.229.94 dst=95.216.189.103 spor</text>
+<text x="14" y="193" class="o" xml:space="preserve">t=22 dport=44150 [ASSURED]</text>
+<text x="14" y="210" class="o" xml:space="preserve"> [UPDATE] tcp      6 30 LAST_ACK src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 src=46.62.229.94 dst=95.216.189.103 sport=</text>
+<text x="14" y="227" class="o" xml:space="preserve">22 dport=44150 [ASSURED]</text>
+<text x="14" y="244" class="o" xml:space="preserve"> [UPDATE] tcp      6 10 CLOSE src=95.216.189.103 dst=46.62.229.94 sport=44150 dport=22 src=46.62.229.94 dst=95.216.189.103 sport=22 </text>
+<text x="14" y="261" class="o" xml:space="preserve">dport=44150 [ASSURED]</text>
+<text x="14" y="278" class="o" xml:space="preserve">conntrack v1.4.9 (conntrack-tools): 6 flow events have been shown.</text>
+</svg>

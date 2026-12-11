@@ -1,0 +1,1 @@
+kalle@kallebot:~$ pkill -f "http.server 8000"; echo stopped

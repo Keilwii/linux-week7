@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1063" height="1112" viewBox="0 0 1063 1112">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="1063" height="1112" rx="9" fill="#1b1f2a"/>
+<rect width="1063" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="1063" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="532" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo journalctl -kf | grep --line-buffered 'NFT-DROP:'</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve">Dec 11 07:45:26 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=66.132.186.235 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=55 ID=318</text>
+<text x="14" y="91" class="o" xml:space="preserve">36 PROTO=TCP SPT=60801 DPT=14859 WINDOW=42340 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="108" class="o" xml:space="preserve">Dec 11 07:45:27 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=45.56.72.13 DST=46.62.229.94 LEN=52 TOS=0x00 PREC=0x00 TTL=40 ID=2172 P</text>
+<text x="14" y="125" class="o" xml:space="preserve">ROTO=TCP SPT=52776 DPT=1500 WINDOW=65535 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="142" class="o" xml:space="preserve">Dec 11 07:45:28 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=44.215.219.236 DST=46.62.229.94 LEN=40 TOS=0x00 PREC=0x00 TTL=240 ID=54</text>
+<text x="14" y="159" class="o" xml:space="preserve">321 PROTO=TCP SPT=46720 DPT=8000 WINDOW=65535 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="176" class="o" xml:space="preserve">Dec 11 07:45:32 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=167.94.146.37 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=52 ID=3538</text>
+<text x="14" y="193" class="o" xml:space="preserve">1 PROTO=TCP SPT=54546 DPT=6108 WINDOW=42340 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="210" class="o" xml:space="preserve">Dec 11 07:45:33 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=193.124.20.238 DST=46.62.229.94 LEN=40 TOS=0x00 PREC=0x00 TTL=56 ID=0 P</text>
+<text x="14" y="227" class="o" xml:space="preserve">ROTO=TCP SPT=25857 DPT=2404 WINDOW=65535 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="244" class="o" xml:space="preserve">Dec 11 07:45:34 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=467</text>
+<text x="14" y="261" class="o" xml:space="preserve">94 DF PROTO=TCP SPT=47620 DPT=80 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="278" class="o" xml:space="preserve">Dec 11 07:45:34 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=131</text>
+<text x="14" y="295" class="o" xml:space="preserve">59 DF PROTO=TCP SPT=53690 DPT=8080 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="312" class="o" xml:space="preserve">Dec 11 07:45:34 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=849</text>
+<text x="14" y="329" class="o" xml:space="preserve">2 DF PROTO=TCP SPT=47642 DPT=9090 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="346" class="o" xml:space="preserve">Dec 11 07:45:34 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=184.105.139.74 DST=46.62.229.94 LEN=40 TOS=0x00 PREC=0x00 TTL=236 ID=54</text>
+<text x="14" y="363" class="o" xml:space="preserve">321 PROTO=TCP SPT=41003 DPT=4098 WINDOW=65535 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="380" class="o" xml:space="preserve">Dec 11 07:45:35 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=849</text>
+<text x="14" y="397" class="o" xml:space="preserve">3 DF PROTO=TCP SPT=47642 DPT=9090 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="414" class="o" xml:space="preserve">Dec 11 07:45:35 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=131</text>
+<text x="14" y="431" class="o" xml:space="preserve">60 DF PROTO=TCP SPT=53690 DPT=8080 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="448" class="o" xml:space="preserve">Dec 11 07:45:35 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=129</text>
+<text x="14" y="465" class="o" xml:space="preserve">43 DF PROTO=TCP SPT=47656 DPT=9090 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="482" class="o" xml:space="preserve">Dec 11 07:45:35 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=511</text>
+<text x="14" y="499" class="o" xml:space="preserve">58 DF PROTO=TCP SPT=53706 DPT=8080 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="516" class="o" xml:space="preserve">Dec 11 07:45:35 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=217</text>
+<text x="14" y="533" class="o" xml:space="preserve">67 DF PROTO=TCP SPT=47624 DPT=80 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="550" class="o" xml:space="preserve">Dec 11 07:45:36 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=144</text>
+<text x="14" y="567" class="o" xml:space="preserve">57 DF PROTO=TCP SPT=37628 DPT=113 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="584" class="o" xml:space="preserve">Dec 11 07:45:36 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=578</text>
+<text x="14" y="601" class="o" xml:space="preserve">20 DF PROTO=TCP SPT=48460 DPT=21 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="618" class="o" xml:space="preserve">Dec 11 07:45:36 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=628</text>
+<text x="14" y="635" class="o" xml:space="preserve">14 DF PROTO=TCP SPT=36356 DPT=995 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="652" class="o" xml:space="preserve">Dec 11 07:45:36 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=581</text>
+<text x="14" y="669" class="o" xml:space="preserve">33 DF PROTO=TCP SPT=50494 DPT=23 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="686" class="o" xml:space="preserve">Dec 11 07:45:36 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=252</text>
+<text x="14" y="703" class="o" xml:space="preserve">89 DF PROTO=TCP SPT=53782 DPT=53 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="720" class="o" xml:space="preserve">Dec 11 07:45:36 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=140</text>
+<text x="14" y="737" class="o" xml:space="preserve">53 DF PROTO=TCP SPT=56134 DPT=445 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="754" class="o" xml:space="preserve">Dec 11 07:45:36 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=570</text>
+<text x="14" y="771" class="o" xml:space="preserve">35 DF PROTO=TCP SPT=49040 DPT=443 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="788" class="o" xml:space="preserve">Dec 11 07:45:36 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=206</text>
+<text x="14" y="805" class="o" xml:space="preserve">30 DF PROTO=TCP SPT=36482 DPT=554 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="822" class="o" xml:space="preserve">Dec 11 07:45:36 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=541</text>
+<text x="14" y="839" class="o" xml:space="preserve">30 DF PROTO=TCP SPT=37376 DPT=139 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="856" class="o" xml:space="preserve">Dec 11 07:45:36 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=545</text>
+<text x="14" y="873" class="o" xml:space="preserve">00 DF PROTO=TCP SPT=41206 DPT=135 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="890" class="o" xml:space="preserve">Dec 11 07:45:37 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=581</text>
+<text x="14" y="907" class="o" xml:space="preserve">34 DF PROTO=TCP SPT=50494 DPT=23 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="924" class="o" xml:space="preserve">Dec 11 07:45:37 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=545</text>
+<text x="14" y="941" class="o" xml:space="preserve">01 DF PROTO=TCP SPT=41206 DPT=135 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="958" class="o" xml:space="preserve">Dec 11 07:45:38 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=771</text>
+<text x="14" y="975" class="o" xml:space="preserve">7 DF PROTO=TCP SPT=41218 DPT=135 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="992" class="o" xml:space="preserve">Dec 11 07:45:38 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=144</text>
+<text x="14" y="1009" class="o" xml:space="preserve">07 DF PROTO=TCP SPT=50508 DPT=23 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="1026" class="o" xml:space="preserve">Dec 11 07:45:38 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=463</text>
+<text x="14" y="1043" class="o" xml:space="preserve">13 DF PROTO=TCP SPT=56148 DPT=445 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="1060" class="o" xml:space="preserve">Dec 11 07:45:38 dev-kalle kernel: NFT-DROP: IN=eth0 OUT= SRC=95.216.189.103 DST=46.62.229.94 LEN=60 TOS=0x00 PREC=0x00 TTL=56 ID=201</text>
+<text x="14" y="1077" class="o" xml:space="preserve">03 DF PROTO=TCP SPT=49024 DPT=110 WINDOW=64240 RES=0x00 SYN URGP=0 </text>
+<text x="14" y="1094" class="k" xml:space="preserve"># ... 43 more NFT-DROP lines in 90 seconds (full log: out/nftables/08c-nft-drop-log.txt in the repo)</text>
+</svg>

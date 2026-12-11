@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="969" height="296" viewBox="0 0 969 296">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="969" height="296" rx="9" fill="#1b1f2a"/>
+<rect width="969" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="969" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="484" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo apt-get install -y -q nodejs apparmor apparmor-utils netcat-openbsd &gt;/dev/null &amp;&amp; echo installed</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve">installed</text>
+<text x="14" y="91" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">node --version</tspan></text>
+<text x="14" y="108" class="o" xml:space="preserve">v22.22.1</text>
+<text x="14" y="125" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">command -v node</tspan></text>
+<text x="14" y="142" class="o" xml:space="preserve">/usr/bin/node</text>
+<text x="14" y="159" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">apparmor_parser --version | head -1</tspan></text>
+<text x="14" y="176" class="o" xml:space="preserve">AppArmor parser version 5.0.2</text>
+<text x="14" y="193" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo aa-status | head -3</tspan></text>
+<text x="14" y="210" class="o" xml:space="preserve">apparmor module is loaded.</text>
+<text x="14" y="227" class="o" xml:space="preserve">185 profiles are loaded.</text>
+<text x="14" y="244" class="o" xml:space="preserve">109 profiles are in enforce mode.</text>
+<text x="14" y="261" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">cat /sys/module/apparmor/parameters/enabled</tspan></text>
+<text x="14" y="278" class="o" xml:space="preserve">Y</text>
+</svg>

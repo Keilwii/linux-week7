@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1063" height="1248" viewBox="0 0 1063 1248">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="1063" height="1248" rx="9" fill="#1b1f2a"/>
+<rect width="1063" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="1063" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="532" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft list ruleset | grep -E '^table'</tspan></text>
+<text x="14" y="74" class="k" xml:space="preserve"># Warning: table ip filter is managed by iptables-nft, do not touch!</text>
+<text x="14" y="91" class="k" xml:space="preserve"># Warning: table ip6 filter is managed by iptables-nft, do not touch!</text>
+<text x="14" y="108" class="k" xml:space="preserve"># Warning: table ip nat is managed by iptables-nft, do not touch!</text>
+<text x="14" y="125" class="k" xml:space="preserve"># Warning: table ip6 nat is managed by iptables-nft, do not touch!</text>
+<text x="14" y="142" class="o" xml:space="preserve">table ip filter {</text>
+<text x="14" y="159" class="o" xml:space="preserve">table ip6 filter {</text>
+<text x="14" y="176" class="o" xml:space="preserve">table ip nat {</text>
+<text x="14" y="193" class="o" xml:space="preserve">table ip6 nat {</text>
+<text x="14" y="210" class="o" xml:space="preserve">table ip raw {</text>
+<text x="14" y="227" class="o" xml:space="preserve">table inet f2b-table {</text>
+<text x="14" y="244" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo iptables -S | head -5</tspan></text>
+<text x="14" y="261" class="o" xml:space="preserve">-P INPUT DROP</text>
+<text x="14" y="278" class="o" xml:space="preserve">-P FORWARD DROP</text>
+<text x="14" y="295" class="o" xml:space="preserve">-P OUTPUT ACCEPT</text>
+<text x="14" y="312" class="o" xml:space="preserve">-N DOCKER</text>
+<text x="14" y="329" class="o" xml:space="preserve">-N DOCKER-BRIDGE</text>
+<text x="14" y="346" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">iptables --version</tspan></text>
+<text x="14" y="363" class="o" xml:space="preserve">iptables v1.8.11 (nf_tables)</text>
+<text x="14" y="380" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft list ruleset &gt; ~kalle/w7/nftables-before.conf; sudo iptables-save &gt; ~kalle/w7/iptables-before.conf; sudo</tspan></text>
+<text x="14" y="397" class="c" xml:space="preserve"> ip6tables-save &gt; ~kalle/w7/ip6tables-before.conf; ls -l ~kalle/w7/*before.conf</text>
+<text x="14" y="414" class="k" xml:space="preserve"># Warning: table ip filter is managed by iptables-nft, do not touch!</text>
+<text x="14" y="431" class="k" xml:space="preserve"># Warning: table ip6 filter is managed by iptables-nft, do not touch!</text>
+<text x="14" y="448" class="k" xml:space="preserve"># Warning: table ip nat is managed by iptables-nft, do not touch!</text>
+<text x="14" y="465" class="k" xml:space="preserve"># Warning: table ip6 nat is managed by iptables-nft, do not touch!</text>
+<text x="14" y="482" class="o" xml:space="preserve">-rw-r--r-- 1 root root  9262 Dec 11 07:43 /home/kalle/w7/ip6tables-before.conf</text>
+<text x="14" y="499" class="o" xml:space="preserve">-rw-r--r-- 1 root root  6509 Dec 11 07:43 /home/kalle/w7/iptables-before.conf</text>
+<text x="14" y="516" class="o" xml:space="preserve">-rw-r--r-- 1 root root 18507 Dec 11 07:43 /home/kalle/w7/nftables-before.conf</text>
+<text x="14" y="533" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo ufw status verbose</tspan></text>
+<text x="14" y="550" class="o" xml:space="preserve">Status: active</text>
+<text x="14" y="567" class="o" xml:space="preserve">Logging: on (low)</text>
+<text x="14" y="584" class="o" xml:space="preserve">Default: deny (incoming), allow (outgoing), deny (routed)</text>
+<text x="14" y="601" class="o" xml:space="preserve">New profiles: skip</text>
+<text x="14" y="618" class="o" xml:space="preserve"></text>
+<text x="14" y="635" class="o" xml:space="preserve">To                         Action      From</text>
+<text x="14" y="652" class="o" xml:space="preserve">--                         ------      ----</text>
+<text x="14" y="669" class="o" xml:space="preserve">22/tcp (OpenSSH)           ALLOW IN    Anywhere                  </text>
+<text x="14" y="686" class="o" xml:space="preserve">80/tcp                     ALLOW IN    Anywhere                  </text>
+<text x="14" y="703" class="o" xml:space="preserve">443/tcp                    ALLOW IN    Anywhere                  </text>
+<text x="14" y="720" class="o" xml:space="preserve">22/tcp                     ALLOW IN    Anywhere                  </text>
+<text x="14" y="737" class="o" xml:space="preserve">3306/tcp                   ALLOW IN    95.216.189.103            </text>
+<text x="14" y="754" class="o" xml:space="preserve">22/tcp (OpenSSH (v6))      ALLOW IN    Anywhere (v6)             </text>
+<text x="14" y="771" class="o" xml:space="preserve">80/tcp (v6)                ALLOW IN    Anywhere (v6)             </text>
+<text x="14" y="788" class="o" xml:space="preserve">443/tcp (v6)               ALLOW IN    Anywhere (v6)             </text>
+<text x="14" y="805" class="o" xml:space="preserve">22/tcp (v6)                ALLOW IN    Anywhere (v6)             </text>
+<text x="14" y="822" class="o" xml:space="preserve"></text>
+<text x="14" y="839" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo ufw disable</tspan></text>
+<text x="14" y="856" class="o" xml:space="preserve">Firewall stopped and disabled on system startup</text>
+<text x="14" y="873" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo ufw --force reset | tail -2</tspan></text>
+<text x="14" y="890" class="o" xml:space="preserve">Backing up 'after6.rules' to '/etc/ufw/after6.rules.20261211_074343'</text>
+<text x="14" y="907" class="o" xml:space="preserve"></text>
+<text x="14" y="924" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo systemctl disable --now ufw 2&gt;&amp;1 | tail -1</tspan></text>
+<text x="14" y="941" class="o" xml:space="preserve">Removed '/etc/systemd/system/multi-user.target.wants/ufw.service'.</text>
+<text x="14" y="958" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">systemctl is-active netfilter-persistent; systemctl is-enabled nftables</tspan></text>
+<text x="14" y="975" class="o" xml:space="preserve">inactive</text>
+<text x="14" y="992" class="o" xml:space="preserve">disabled</text>
+<text x="14" y="1009" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">command -v iptables-legacy || echo 'no iptables-legacy, nothing to reset'</tspan></text>
+<text x="14" y="1026" class="o" xml:space="preserve">/usr/sbin/iptables-legacy</text>
+<text x="14" y="1043" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft flush ruleset</tspan></text>
+<text x="14" y="1060" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft list ruleset</tspan></text>
+<text x="14" y="1077" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo systemctl restart docker fail2ban &amp;&amp; sudo nft list ruleset | grep -E '^table'</tspan></text>
+<text x="14" y="1094" class="k" xml:space="preserve"># Warning: table ip nat is managed by iptables-nft, do not touch!</text>
+<text x="14" y="1111" class="k" xml:space="preserve"># Warning: table ip filter is managed by iptables-nft, do not touch!</text>
+<text x="14" y="1128" class="k" xml:space="preserve"># Warning: table ip6 nat is managed by iptables-nft, do not touch!</text>
+<text x="14" y="1145" class="o" xml:space="preserve">table ip nat {</text>
+<text x="14" y="1162" class="o" xml:space="preserve">table ip filter {</text>
+<text x="14" y="1179" class="o" xml:space="preserve">table inet f2b-table {</text>
+<text x="14" y="1196" class="o" xml:space="preserve">table ip6 nat {</text>
+<text x="14" y="1213" class="o" xml:space="preserve">table ip6 filter {</text>
+<text x="14" y="1230" class="o" xml:space="preserve">table ip raw {</text>
+</svg>

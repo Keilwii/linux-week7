@@ -1,0 +1,3 @@
+kalle@dev-kalle:~$ sudo -u tcplogger /usr/bin/node /opt/tcp-logger/server.js
+TCP logger listening on 127.0.0.1:31234
+^C

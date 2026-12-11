@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1055" height="296" viewBox="0 0 1055 296">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="1055" height="296" rx="9" fill="#1b1f2a"/>
+<rect width="1055" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="1055" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="528" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A) - terminal 2</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">ps -eo pid,user,label,args | grep '[s]erver.js'</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve"> 866597 root     unconfined                      sudo -u tcplogger aa-exec -p tcp-logger -- /usr/bin/node /opt/tcp-logger/server.js</text>
+<text x="14" y="91" class="o" xml:space="preserve"> 866600 root     unconfined                      sudo -u tcplogger aa-exec -p tcp-logger -- /usr/bin/node /opt/tcp-logger/server.js</text>
+<text x="14" y="108" class="o" xml:space="preserve"> 866601 tcplogg+ tcp-logger//&amp;unconfined (enforce) /usr/bin/node /opt/tcp-logger/server.js</text>
+<text x="14" y="125" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo ss -ltnp 'sport = :31234'</tspan></text>
+<text x="14" y="142" class="o" xml:space="preserve">State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                           </text>
+<text x="14" y="159" class="o" xml:space="preserve">LISTEN 0      511        127.0.0.1:31234      0.0.0.0:*    users:(("node",pid=866601,fd=22))</text>
+<text x="14" y="176" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">printf 'AppArmor protected message\n' | nc -N 127.0.0.1 31234</tspan></text>
+<text x="14" y="193" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo tail /var/lib/tcp-logger/received.log</tspan></text>
+<text x="14" y="210" class="o" xml:space="preserve">Hello world</text>
+<text x="14" y="227" class="o" xml:space="preserve">First line</text>
+<text x="14" y="244" class="o" xml:space="preserve">Second line</text>
+<text x="14" y="261" class="o" xml:space="preserve">Third line</text>
+<text x="14" y="278" class="o" xml:space="preserve">AppArmor protected message</text>
+</svg>

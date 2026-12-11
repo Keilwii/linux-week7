@@ -1,0 +1,11 @@
+kalle@dev-kalle:~$ id tcplogger 2>/dev/null || sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin tcplogger
+uid=993(tcplogger) gid=980(tcplogger) groups=980(tcplogger)
+kalle@dev-kalle:~$ sudo install -d -o root -g root -m 755 /opt/tcp-logger
+kalle@dev-kalle:~$ sudo install -d -o root -g root -m 755 /var/lib/tcp-logger
+kalle@dev-kalle:~$ sudo truncate -s 0 /var/lib/tcp-logger/received.log 2>/dev/null; sudo touch /var/lib/tcp-logger/received.log
+kalle@dev-kalle:~$ sudo chown tcplogger:tcplogger /var/lib/tcp-logger/received.log
+kalle@dev-kalle:~$ sudo chmod 640 /var/lib/tcp-logger/received.log
+kalle@dev-kalle:~$ ls -ld /opt/tcp-logger /var/lib/tcp-logger; ls -l /var/lib/tcp-logger/received.log
+drwxr-xr-x 2 root root 4096 Dec 10 13:55 /opt/tcp-logger
+drwxr-xr-x 2 root root 4096 Dec 10 13:55 /var/lib/tcp-logger
+-rw-r----- 1 tcplogger tcplogger 0 Dec 11 07:43 /var/lib/tcp-logger/received.log

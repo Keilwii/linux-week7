@@ -1,0 +1,20 @@
+kalle@dev-kalle:~$ TESTER=95.216.189.103; curl --max-time 5 http://$TESTER:8000/
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     25 100     25   0      0   3222      0                              0100     25 100     25   0      0   3159      0                              0100     25 100     25   0      0   3119      0                              0
+Connection tracking test
+kalle@dev-kalle:~$ sudo nft -a list chain inet firewall input
+table inet firewall {
+	chain input { # handle 1
+		type filter hook input priority filter; policy drop;
+		iifname "lo" counter packets 0 bytes 0 accept # handle 4
+		tcp dport 22 counter packets 245 bytes 43078 accept # handle 5
+		ct state established,related counter packets 5 bytes 479 accept # handle 6
+		ct state invalid counter packets 0 bytes 0 drop # handle 7
+		ip protocol icmp counter packets 0 bytes 0 accept # handle 8
+		meta l4proto ipv6-icmp counter packets 0 bytes 0 accept # handle 9
+		meta nfproto ipv4 udp sport 67 udp dport 68 counter packets 0 bytes 0 accept # handle 10
+		meta nfproto ipv6 udp sport 547 udp dport 546 counter packets 0 bytes 0 accept # handle 11
+		counter packets 8 bytes 928 drop # handle 12
+	}
+}

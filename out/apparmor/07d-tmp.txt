@@ -1,0 +1,18 @@
+kalle@dev-kalle:~$ ls -l /tmp/tcp-logger-test.txt
+ls: cannot access '/tmp/tcp-logger-test.txt': No such file or directory
+kalle@dev-kalle:~$ sudo -u tcplogger aa-exec -p tcp-logger -- /usr/bin/node -e '
+    require("node:fs").writeFileSync(
+        "/tmp/tcp-logger-test.txt", "Testing\n", {flag: "wx"}
+    );
+' 2>&1 | grep -vE '^ +at |^Node.js v|^$'
+node:fs:560
+  return binding.open(
+                 ^
+Error: EACCES: permission denied, open '/tmp/tcp-logger-test.txt'
+  errno: -13,
+  code: 'EACCES',
+  syscall: 'open',
+  path: '/tmp/tcp-logger-test.txt'
+}
+kalle@dev-kalle:~$ ls -l /tmp/tcp-logger-test.txt
+ls: cannot access '/tmp/tcp-logger-test.txt': No such file or directory

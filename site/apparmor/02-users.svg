@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1063" height="262" viewBox="0 0 1063 262">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="1063" height="262" rx="9" fill="#1b1f2a"/>
+<rect width="1063" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="1063" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="532" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">id tcplogger 2&gt;/dev/null || sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin tcplogg</tspan></text>
+<text x="14" y="74" class="c" xml:space="preserve">er</text>
+<text x="14" y="91" class="o" xml:space="preserve">uid=993(tcplogger) gid=980(tcplogger) groups=980(tcplogger)</text>
+<text x="14" y="108" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo install -d -o root -g root -m 755 /opt/tcp-logger</tspan></text>
+<text x="14" y="125" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo install -d -o root -g root -m 755 /var/lib/tcp-logger</tspan></text>
+<text x="14" y="142" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo truncate -s 0 /var/lib/tcp-logger/received.log 2&gt;/dev/null; sudo touch /var/lib/tcp-logger/received.log</tspan></text>
+<text x="14" y="159" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo chown tcplogger:tcplogger /var/lib/tcp-logger/received.log</tspan></text>
+<text x="14" y="176" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo chmod 640 /var/lib/tcp-logger/received.log</tspan></text>
+<text x="14" y="193" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">ls -ld /opt/tcp-logger /var/lib/tcp-logger; ls -l /var/lib/tcp-logger/received.log</tspan></text>
+<text x="14" y="210" class="o" xml:space="preserve">drwxr-xr-x 2 root root 4096 Dec 10 13:55 /opt/tcp-logger</text>
+<text x="14" y="227" class="o" xml:space="preserve">drwxr-xr-x 2 root root 4096 Dec 10 13:55 /var/lib/tcp-logger</text>
+<text x="14" y="244" class="o" xml:space="preserve">-rw-r----- 1 tcplogger tcplogger 0 Dec 11 07:43 /var/lib/tcp-logger/received.log</text>
+</svg>

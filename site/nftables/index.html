@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task B: nftables</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <h1>Task B: nftables</h1>
+        <p>The course nftables exercise. Protected server: <strong>A</strong> (dev-kalle, 46.62.229.94, Ubuntu 26.04). Tester: <strong>B</strong> (kallebot, 95.216.189.103, Rocky Linux 10). A-side script: <a href="https://github.com/Keilwii/linux-week7/blob/main/nftables/run-nftables.sh"><code>nftables/run-nftables.sh</code></a>, B-side tests: <a href="https://github.com/Keilwii/linux-week7/blob/main/tools/b-driver.sh"><code>tools/b-driver.sh</code></a>.</p>
+        <p>Server A also runs Docker (week 6 SearXNG), fail2ban and MariaDB replication to B (week 4), and the guide warns about Docker. So after the one full <code>nft flush ruleset</code> asked for in section 1, my configs replace only their own <code>table inet firewall</code> (<code>table … / delete table …</code> at the top) instead of flushing everything. Docker and fail2ban keep their own tables, the forward chain lets the SearXNG container out, and 3306 is allowed from B only, replacing the old ufw rule.</p>
+        <p class="small">The images are terminal views of the <strong>real output</strong> of each command, captured to text files by the exercise scripts and drawn as images (the raw text files are in the repo under <code>out/</code>). <a href="../">Back to week 7</a></p>
+    </header>
+    <section>
+        <h2>1. Old rules and clean start</h2>
+        <p>Before: ufw with its iptables-nft tables, Docker and fail2ban. The old rules are saved, ufw is disabled, reset and its service disabled, then the whole ruleset is flushed. Docker and fail2ban are restarted so they recreate their own tables.</p>
+        <a href="01-before-and-cleanup.svg"><img src="01-before-and-cleanup.svg" alt="01-before-and-cleanup" loading="lazy"></a>
+    </section>
+    <section>
+        <h2>2. Test services, no firewall</h2>
+        <p>nginx on 80/443 and a Python test server on 8080. Port 127.0.0.1:8080 is already used by the SearXNG container, so the test server listens on the public address. From B, everything answers and 9090 is <em>closed</em> (RST).</p>
+        <a href="02-services.svg"><img src="02-services.svg" alt="02-services" loading="lazy"></a>
+        <a href="b01.svg"><img src="b01.svg" alt="b01" loading="lazy"></a>
+    </section>
+    <section>
+        <h2>3. First ruleset: policy drop, SSH, ICMP</h2>
+        <p><a href="https://github.com/Keilwii/linux-week7/blob/main/nftables/base.conf"><code>base.conf</code></a>. Now from B only SSH is open; 80, 443, 8080 and 9090 are <em>filtered</em> (no answer) and ping still works.</p>
+        <a href="03-ruleset.svg"><img src="03-ruleset.svg" alt="03-ruleset" loading="lazy"></a>
+        <a href="b02.svg"><img src="b02.svg" alt="b02" loading="lazy"></a>
+    </section>
+    <section>
+        <h2>4. insert vs add, deleting by handle</h2>
+        <p><code>insert</code> puts the HTTP rule at the start of the chain and the page loads on B. Deleting it by handle blocks it again. <code>add</code> appends the same rule <em>after</em> the final <code>counter drop</code>, so it is never reached and B still times out: the order of rules matters.</p>
+        <a href="04a-insert-http.svg"><img src="04a-insert-http.svg" alt="04a-insert-http" loading="lazy"></a>
+        <a href="b03.svg"><img src="b03.svg" alt="b03" loading="lazy"></a>
+        <a href="04b-delete-http.svg"><img src="04b-delete-http.svg" alt="04b-delete-http" loading="lazy"></a>
+        <a href="b04.svg"><img src="b04.svg" alt="b04" loading="lazy"></a>
+        <a href="04c-rule-order.svg"><img src="04c-rule-order.svg" alt="04c-rule-order" loading="lazy"></a>
+        <a href="b05.svg"><img src="b05.svg" alt="b05" loading="lazy"></a>
+    </section>
+    <section>
+        <h2>5. Source address rules</h2>
+        <p>Port 8080 allowed for B's address: works. For a wrong address (192.0.2.123, a documentation address): B times out. For B's /24 network: works again.</p>
+        <a href="05a-allow-b.svg"><img src="05a-allow-b.svg" alt="05a-allow-b" loading="lazy"></a>
+        <a href="b06.svg"><img src="b06.svg" alt="b06" loading="lazy"></a>
+        <a href="05b-wrong-ip.svg"><img src="05b-wrong-ip.svg" alt="05b-wrong-ip" loading="lazy"></a>
+        <a href="b07.svg"><img src="b07.svg" alt="b07" loading="lazy"></a>
+        <a href="05c-subnet.svg"><img src="05c-subnet.svg" alt="05c-subnet" loading="lazy"></a>
+        <a href="b08.svg"><img src="b08.svg" alt="b08" loading="lazy"></a>
+    </section>
+    <section>
+        <h2>6. drop vs reject</h2>
+        <p>With <code>drop</code>, tcpdump on A shows B's SYN repeated with no answer and curl waits the full 5 s. With <code>reject with tcp reset</code>, A answers the SYN immediately with RST and curl fails in 1 ms ("Could not connect"). Drop hides the host better, reject is friendlier to legitimate clients.</p>
+        <a href="06a-drop.svg"><img src="06a-drop.svg" alt="06a-drop" loading="lazy"></a>
+        <a href="06a-tcpdump.svg"><img src="06a-tcpdump.svg" alt="06a-tcpdump" loading="lazy"></a>
+        <a href="b09.svg"><img src="b09.svg" alt="b09" loading="lazy"></a>
+        <a href="06b-reject.svg"><img src="06b-reject.svg" alt="06b-reject" loading="lazy"></a>
+        <a href="06b-tcpdump.svg"><img src="06b-tcpdump.svg" alt="06b-tcpdump" loading="lazy"></a>
+        <a href="b10.svg"><img src="b10.svg" alt="b10" loading="lazy"></a>
+    </section>
+    <section>
+        <h2>7. Connection tracking</h2>
+        <p>The conntrack table, and the events of one SSH connection from B (NEW, SYN_RECV, ASSURED … CLOSE). Then A opens a connection to a test server on B port 8000. With the <code>ct state established,related</code> rule the reply gets in. After deleting that rule the outgoing request still leaves, but the reply is dropped and curl times out. Restoring the rule fixes it.</p>
+        <a href="07a-conntrack.svg"><img src="07a-conntrack.svg" alt="07a-conntrack" loading="lazy"></a>
+        <a href="07a-conntrack-events.svg"><img src="07a-conntrack-events.svg" alt="07a-conntrack-events" loading="lazy"></a>
+        <a href="b11.svg"><img src="b11.svg" alt="b11" loading="lazy"></a>
+        <a href="b12.svg"><img src="b12.svg" alt="b12" loading="lazy"></a>
+        <a href="07b-ct-before.svg"><img src="07b-ct-before.svg" alt="07b-ct-before" loading="lazy"></a>
+        <a href="07c-ct-deleted.svg"><img src="07c-ct-deleted.svg" alt="07c-ct-deleted" loading="lazy"></a>
+        <a href="07d-ct-restored.svg"><img src="07d-ct-restored.svg" alt="07d-ct-restored" loading="lazy"></a>
+    </section>
+    <section>
+        <h2>8. Counters and logging</h2>
+        <p><a href="https://github.com/Keilwii/linux-week7/blob/main/nftables/log.conf"><code>log.conf</code></a> adds <code>limit rate 5/second burst 10 packets log prefix "NFT-DROP: "</code> before the final drop. Counters before and after B's ping, nc and nmap scans, and the NFT-DROP lines in the kernel log. Besides B's scan, the log immediately shows random internet scanners hitting closed ports.</p>
+        <a href="08a-counters-before.svg"><img src="08a-counters-before.svg" alt="08a-counters-before" loading="lazy"></a>
+        <a href="b14.svg"><img src="b14.svg" alt="b14" loading="lazy"></a>
+        <a href="08b-counters-after.svg"><img src="08b-counters-after.svg" alt="08b-counters-after" loading="lazy"></a>
+        <a href="08c-nft-drop-log.svg"><img src="08c-nft-drop-log.svg" alt="08c-nft-drop-log" loading="lazy"></a>
+    </section>
+    <section>
+        <h2>9-10. Final firewall and persistence</h2>
+        <p><a href="https://github.com/Keilwii/linux-week7/blob/main/nftables/final.conf"><code>final.conf</code></a> as <code>/etc/nftables.conf</code>: SSH, HTTP and HTTPS from everywhere (IPv4 and IPv6), 8080 and MariaDB 3306 only from B, ICMP/ICMPv6, DHCP replies, everything else logged and dropped. <code>nftables.service</code> is enabled so the rules load at boot. Ubuntu's unit runs <code>nft flush ruleset</code> on stop, which would also delete Docker's and fail2ban's tables, so a <a href="https://github.com/Keilwii/linux-week7/blob/main/nftables/nftables-override.conf">drop-in</a> makes stop remove only <code>table inet firewall</code>. After <code>systemctl restart nftables</code> all seven tables are still there.</p>
+        <a href="09-10-final.svg"><img src="09-10-final.svg" alt="09-10-final" loading="lazy"></a>
+        <a href="10-final-ruleset.svg"><img src="10-final-ruleset.svg" alt="10-final-ruleset" loading="lazy"></a>
+        <p>Final test from B: 22, 80, 443 and 8080 open, 9090 filtered, UDP 5000 dropped (and logged above), ping works. From any other address 8080 and 3306 time out.</p>
+        <a href="b15.svg"><img src="b15.svg" alt="b15" loading="lazy"></a>
+        <a href="10b-final-counters.svg"><img src="10b-final-counters.svg" alt="10b-final-counters" loading="lazy"></a>
+    </section>
+</body>
+</html>

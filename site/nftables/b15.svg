@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="852" height="789" viewBox="0 0 852 789">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="852" height="789" rx="9" fill="#1b1f2a"/>
+<rect width="852" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="852" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="426" y="19" text-anchor="middle" class="t">kalle@kallebot: ~  (server B, tester)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@kallebot</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">nmap -Pn -p 22,80,443,8080,9090 "$SERVER"</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve">Starting Nmap 7.92 ( https://nmap.org ) at 2026-12-11 07:45 UTC</text>
+<text x="14" y="91" class="o" xml:space="preserve">Nmap scan report for static.94.229.62.46.clients.your-server.de (46.62.229.94)</text>
+<text x="14" y="108" class="o" xml:space="preserve">Host is up (0.00093s latency).</text>
+<text x="14" y="125" class="o" xml:space="preserve"></text>
+<text x="14" y="142" class="o" xml:space="preserve">PORT     STATE    SERVICE</text>
+<text x="14" y="159" class="o" xml:space="preserve">22/tcp   open     ssh</text>
+<text x="14" y="176" class="o" xml:space="preserve">80/tcp   open     http</text>
+<text x="14" y="193" class="o" xml:space="preserve">443/tcp  open     https</text>
+<text x="14" y="210" class="o" xml:space="preserve">8080/tcp open     http-proxy</text>
+<text x="14" y="227" class="o" xml:space="preserve">9090/tcp filtered zeus-admin</text>
+<text x="14" y="244" class="o" xml:space="preserve"></text>
+<text x="14" y="261" class="o" xml:space="preserve">Nmap done: 1 IP address (1 host up) scanned in 1.25 seconds</text>
+<text x="14" y="278" xml:space="preserve"><tspan class="u">kalle@kallebot</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">curl --max-time 5 "http://$SERVER/" | head -4</tspan></text>
+<text x="14" y="295" class="o" xml:space="preserve">  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current</text>
+<text x="14" y="312" class="o" xml:space="preserve">                                 Dload  Upload   Total   Spent    Left  Speed</text>
+<text x="14" y="329" class="o" xml:space="preserve"></text>
+<text x="14" y="346" class="o" xml:space="preserve">  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0&lt;!DOCTYPE html&gt;</text>
+<text x="14" y="363" class="o" xml:space="preserve">&lt;html lang="en"&gt;</text>
+<text x="14" y="380" class="o" xml:space="preserve">&lt;head&gt;</text>
+<text x="14" y="397" class="o" xml:space="preserve">  &lt;meta charset="UTF-8"&gt;</text>
+<text x="14" y="414" class="o" xml:space="preserve"></text>
+<text x="14" y="431" class="o" xml:space="preserve">100  5941  100  5941    0     0  2931k      0 --:--:-- --:--:-- --:--:-- 5801k</text>
+<text x="14" y="448" class="o" xml:space="preserve">curl: Failed writing body</text>
+<text x="14" y="465" xml:space="preserve"><tspan class="u">kalle@kallebot</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">curl --max-time 5 "http://$SERVER:8080/"</tspan></text>
+<text x="14" y="482" class="o" xml:space="preserve">  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current</text>
+<text x="14" y="499" class="o" xml:space="preserve">                                 Dload  Upload   Total   Spent    Left  Speed</text>
+<text x="14" y="516" class="o" xml:space="preserve"></text>
+<text x="14" y="533" class="o" xml:space="preserve">  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0Firewall test server</text>
+<text x="14" y="550" class="o" xml:space="preserve"></text>
+<text x="14" y="567" class="o" xml:space="preserve">100    21  100    21    0     0   7706      0 --:--:-- --:--:-- --:--:-- 10500</text>
+<text x="14" y="584" xml:space="preserve"><tspan class="u">kalle@kallebot</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">printf "Final UDP test\n" | socat -T 3 -t 3 - UDP4:"$SERVER":5000; echo "socat exit $?"</tspan></text>
+<text x="14" y="601" class="o" xml:space="preserve">socat exit 0</text>
+<text x="14" y="618" xml:space="preserve"><tspan class="u">kalle@kallebot</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">ping -c 4 "$SERVER"</tspan></text>
+<text x="14" y="635" class="o" xml:space="preserve">PING 46.62.229.94 (46.62.229.94) 56(84) bytes of data.</text>
+<text x="14" y="652" class="o" xml:space="preserve">64 bytes from 46.62.229.94: icmp_seq=1 ttl=56 time=13.5 ms</text>
+<text x="14" y="669" class="o" xml:space="preserve">64 bytes from 46.62.229.94: icmp_seq=2 ttl=56 time=0.567 ms</text>
+<text x="14" y="686" class="o" xml:space="preserve">64 bytes from 46.62.229.94: icmp_seq=3 ttl=56 time=0.666 ms</text>
+<text x="14" y="703" class="o" xml:space="preserve">64 bytes from 46.62.229.94: icmp_seq=4 ttl=56 time=0.759 ms</text>
+<text x="14" y="720" class="o" xml:space="preserve"></text>
+<text x="14" y="737" class="o" xml:space="preserve">--- 46.62.229.94 ping statistics ---</text>
+<text x="14" y="754" class="o" xml:space="preserve">4 packets transmitted, 4 received, 0% packet loss, time 3073ms</text>
+<text x="14" y="771" class="o" xml:space="preserve">rtt min/avg/max/mdev = 0.567/3.862/13.458/5.540 ms</text>
+</svg>

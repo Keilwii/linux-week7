@@ -1,0 +1,69 @@
+kalle@dev-kalle:~$ sudo nft list ruleset | grep -E '^table'
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+table ip filter {
+table ip6 filter {
+table ip nat {
+table ip6 nat {
+table ip raw {
+table inet f2b-table {
+kalle@dev-kalle:~$ sudo iptables -S | head -5
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N DOCKER
+-N DOCKER-BRIDGE
+kalle@dev-kalle:~$ iptables --version
+iptables v1.8.11 (nf_tables)
+kalle@dev-kalle:~$ sudo nft list ruleset > ~kalle/w7/nftables-before.conf; sudo iptables-save > ~kalle/w7/iptables-before.conf; sudo ip6tables-save > ~kalle/w7/ip6tables-before.conf; ls -l ~kalle/w7/*before.conf
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+-rw-r--r-- 1 root root  9262 Dec 11 07:43 /home/kalle/w7/ip6tables-before.conf
+-rw-r--r-- 1 root root  6509 Dec 11 07:43 /home/kalle/w7/iptables-before.conf
+-rw-r--r-- 1 root root 18507 Dec 11 07:43 /home/kalle/w7/nftables-before.conf
+kalle@dev-kalle:~$ sudo ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp (OpenSSH)           ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp                     ALLOW IN    Anywhere                  
+3306/tcp                   ALLOW IN    95.216.189.103            
+22/tcp (OpenSSH (v6))      ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+kalle@dev-kalle:~$ sudo ufw disable
+Firewall stopped and disabled on system startup
+kalle@dev-kalle:~$ sudo ufw --force reset | tail -2
+Backing up 'after6.rules' to '/etc/ufw/after6.rules.20261211_074343'
+
+kalle@dev-kalle:~$ sudo systemctl disable --now ufw 2>&1 | tail -1
+Removed '/etc/systemd/system/multi-user.target.wants/ufw.service'.
+kalle@dev-kalle:~$ systemctl is-active netfilter-persistent; systemctl is-enabled nftables
+inactive
+disabled
+kalle@dev-kalle:~$ command -v iptables-legacy || echo 'no iptables-legacy, nothing to reset'
+/usr/sbin/iptables-legacy
+kalle@dev-kalle:~$ sudo nft flush ruleset
+kalle@dev-kalle:~$ sudo nft list ruleset
+kalle@dev-kalle:~$ sudo systemctl restart docker fail2ban && sudo nft list ruleset | grep -E '^table'
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+table ip nat {
+table ip filter {
+table inet f2b-table {
+table ip6 nat {
+table ip6 filter {
+table ip raw {

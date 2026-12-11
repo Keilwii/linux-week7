@@ -1,0 +1,14 @@
+kalle@dev-kalle:~$ sudo apt-get install -y -q nodejs apparmor apparmor-utils netcat-openbsd >/dev/null && echo installed
+installed
+kalle@dev-kalle:~$ node --version
+v22.22.1
+kalle@dev-kalle:~$ command -v node
+/usr/bin/node
+kalle@dev-kalle:~$ apparmor_parser --version | head -1
+AppArmor parser version 5.0.2
+kalle@dev-kalle:~$ sudo aa-status | head -3
+apparmor module is loaded.
+185 profiles are loaded.
+109 profiles are in enforce mode.
+kalle@dev-kalle:~$ cat /sys/module/apparmor/parameters/enabled
+Y

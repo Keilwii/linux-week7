@@ -1,0 +1,18 @@
+kalle@dev-kalle:~$ PID=$(systemctl show -p MainPID --value tcp-logger.service); echo PID=$PID; sudo cat /proc/$PID/attr/current; echo
+PID=866997
+tcp-logger//&unconfined (enforce)
+
+kalle@dev-kalle:~$ sudo ss -ltnp 'sport = :31234'
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                           
+LISTEN 0      511        127.0.0.1:31234      0.0.0.0:*    users:(("node",pid=866997,fd=22))
+kalle@dev-kalle:~$ printf 'systemd test\n' | nc -N 127.0.0.1 31234
+kalle@dev-kalle:~$ sudo tail /var/lib/tcp-logger/received.log
+Hello world
+First line
+Second line
+Third line
+AppArmor protected message
+Append test
+systemd test
+kalle@dev-kalle:~$ sudo lsattr /var/lib/tcp-logger/received.log
+-----a--------e------- /var/lib/tcp-logger/received.log

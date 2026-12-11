@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 7: AppArmor, nftables and vulnerabilities</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Week 7: AppArmor, nftables and vulnerabilities</h1>
+        <p>Done on my Hetzner servers: <strong>A</strong> dev-kalle (46.62.229.94, Ubuntu 26.04), which serves this
+           page, and <strong>B</strong> kallebot (95.216.189.103, Rocky Linux 10), the nftables tester.
+           Code, configs and the raw command outputs: <a href="https://github.com/Keilwii/linux-week7">github.com/Keilwii/linux-week7</a>.</p>
+    </header>
+    <section>
+        <h2>Tasks</h2>
+        <div class="table-container"><table>
+            <tr><th><a href="apparmor/">A: AppArmor</a></th><td>Node.js TCP logger confined by its own AppArmor profile,
+                append-only log with <code>chattr +a</code>, tests A-F, denials in the kernel log, systemd service
+                with <code>AppArmorProfile=</code>.</td></tr>
+            <tr><th><a href="nftables/">B: nftables</a></th><td>ufw replaced with nftables on server A: policy drop,
+                insert/add/delete, source address rules, drop vs reject with tcpdump, conntrack, counters and logging,
+                final persistent firewall. Docker, fail2ban and the week 4 replication still work.</td></tr>
+            <tr><th><a href="cisa/tehtava-c.html">C: CISA KEV</a></th><td>CVE-2024-1086 (Linux kernel nf_tables) and
+                CVE-2023-46604 (Apache ActiveMQ).</td></tr>
+            <tr><th><a href="cisa/tehtava-d.html">D: Node.js and nginx CVEs</a></th><td>CVE-2024-27983 (Node.js HTTP/2,
+                CVSS 8.2) and CVE-2026-42945 (nginx rewrite module, CVSS 9.2/8.1).</td></tr>
+        </table></div>
+    </section>
+    <section>
+        <h2>How the "screenshots" were made</h2>
+        <p>Almost every step needs root, so the exercises ran as two scripts on server A, which I started with sudo
+           myself. A third script on my laptop ran server B's tests over SSH, at the moments the A script asked for
+           them. Every command and its real output was saved to a text file, and each file was drawn as a terminal
+           image (<code>tools/render_svg.py</code>). Nothing in the outputs was edited; long lines are only wrapped.</p>
+    </section>
+</body>
+</html>

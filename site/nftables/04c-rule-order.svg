@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="859" height="364" viewBox="0 0 859 364">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="859" height="364" rx="9" fill="#1b1f2a"/>
+<rect width="859" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="859" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="430" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft add rule inet firewall input tcp dport 80 counter accept</tspan></text>
+<text x="14" y="74" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft -a list chain inet firewall input</tspan></text>
+<text x="14" y="91" class="o" xml:space="preserve">table inet firewall {</text>
+<text x="14" y="108" class="o" xml:space="preserve">        chain input { # handle 1</text>
+<text x="14" y="125" class="o" xml:space="preserve">                type filter hook input priority filter; policy drop;</text>
+<text x="14" y="142" class="o" xml:space="preserve">                iifname "lo" counter packets 0 bytes 0 accept # handle 4</text>
+<text x="14" y="159" class="o" xml:space="preserve">                tcp dport 22 counter packets 250 bytes 43464 accept # handle 5</text>
+<text x="14" y="176" class="o" xml:space="preserve">                ct state established,related counter packets 3 bytes 252 accept # handle 6</text>
+<text x="14" y="193" class="o" xml:space="preserve">                ct state invalid counter packets 0 bytes 0 drop # handle 7</text>
+<text x="14" y="210" class="o" xml:space="preserve">                ip protocol icmp counter packets 1 bytes 84 accept # handle 8</text>
+<text x="14" y="227" class="o" xml:space="preserve">                meta l4proto ipv6-icmp counter packets 0 bytes 0 accept # handle 9</text>
+<text x="14" y="244" class="o" xml:space="preserve">                meta nfproto ipv4 udp sport 67 udp dport 68 counter packets 0 bytes 0 accept # handle 10</text>
+<text x="14" y="261" class="o" xml:space="preserve">                meta nfproto ipv6 udp sport 547 udp dport 546 counter packets 0 bytes 0 accept # handle 11</text>
+<text x="14" y="278" class="o" xml:space="preserve">                counter packets 20 bytes 1151 drop # handle 12</text>
+<text x="14" y="295" class="o" xml:space="preserve">                tcp dport 80 counter packets 0 bytes 0 accept # handle 16</text>
+<text x="14" y="312" class="o" xml:space="preserve">        }</text>
+<text x="14" y="329" class="o" xml:space="preserve">}</text>
+<text x="14" y="346" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft -f /etc/nftables.conf</tspan></text>
+</svg>

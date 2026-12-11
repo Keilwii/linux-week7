@@ -1,0 +1,9 @@
+kalle@kallebot:~$ time curl --connect-timeout 5 --max-time 6 "http://$SERVER:8080/"
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (7) Failed to connect to 46.62.229.94 port 8080 after 1 ms: Could not connect to server
+
+real	0m0.010s
+user	0m0.000s
+sys	0m0.010s

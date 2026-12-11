@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="875" height="398" viewBox="0 0 875 398">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="875" height="398" rx="9" fill="#1b1f2a"/>
+<rect width="875" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="875" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="438" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft list chain inet firewall input | grep -E 'dport|saddr|drop'</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve">                type filter hook input priority filter; policy drop;</text>
+<text x="14" y="91" class="o" xml:space="preserve">                tcp dport 22 counter packets 87 bytes 17160 accept</text>
+<text x="14" y="108" class="o" xml:space="preserve">                ct state invalid counter packets 0 bytes 0 drop</text>
+<text x="14" y="125" class="o" xml:space="preserve">                meta nfproto ipv4 udp sport 67 udp dport 68 counter packets 0 bytes 0 accept</text>
+<text x="14" y="142" class="o" xml:space="preserve">                meta nfproto ipv6 udp sport 547 udp dport 546 counter packets 0 bytes 0 accept</text>
+<text x="14" y="159" class="o" xml:space="preserve">                tcp dport { 80, 443 } counter packets 3 bytes 180 accept</text>
+<text x="14" y="176" class="o" xml:space="preserve">                ip saddr 95.216.189.103 tcp dport 8080 counter packets 2 bytes 120 accept</text>
+<text x="14" y="193" class="o" xml:space="preserve">                ip saddr 95.216.189.103 tcp dport 3306 counter packets 0 bytes 0 accept</text>
+<text x="14" y="210" class="o" xml:space="preserve">                counter packets 12 bytes 619 drop</text>
+<text x="14" y="227" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">curl -s -o /dev/null -w 'local check /viikko2/: %{http_code}\n' http://127.0.0.1/viikko2/</tspan></text>
+<text x="14" y="244" class="o" xml:space="preserve">local check /viikko2/: 200</text>
+<text x="14" y="261" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft list tables</tspan></text>
+<text x="14" y="278" class="o" xml:space="preserve">table ip nat</text>
+<text x="14" y="295" class="o" xml:space="preserve">table ip filter</text>
+<text x="14" y="312" class="o" xml:space="preserve">table inet f2b-table</text>
+<text x="14" y="329" class="o" xml:space="preserve">table ip6 nat</text>
+<text x="14" y="346" class="o" xml:space="preserve">table ip6 filter</text>
+<text x="14" y="363" class="o" xml:space="preserve">table ip raw</text>
+<text x="14" y="380" class="o" xml:space="preserve">table inet firewall</text>
+</svg>

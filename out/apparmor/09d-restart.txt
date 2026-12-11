@@ -1,0 +1,9 @@
+kalle@dev-kalle:~$ sudo systemctl restart tcp-logger.service
+kalle@dev-kalle:~$ systemctl is-active tcp-logger.service
+active
+kalle@dev-kalle:~$ PID=$(systemctl show -p MainPID --value tcp-logger.service); sudo cat /proc/$PID/attr/current; echo
+tcp-logger//&unconfined (enforce)
+
+kalle@dev-kalle:~$ printf 'after restart\n' | nc -N 127.0.0.1 31234; sleep 1; sudo tail -2 /var/lib/tcp-logger/received.log
+systemd test
+after restart

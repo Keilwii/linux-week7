@@ -1,0 +1,14 @@
+kalle@dev-kalle:~$ ps -eo pid,user,label,args | grep '[s]erver.js'
+ 866597 root     unconfined                      sudo -u tcplogger aa-exec -p tcp-logger -- /usr/bin/node /opt/tcp-logger/server.js
+ 866600 root     unconfined                      sudo -u tcplogger aa-exec -p tcp-logger -- /usr/bin/node /opt/tcp-logger/server.js
+ 866601 tcplogg+ tcp-logger//&unconfined (enforce) /usr/bin/node /opt/tcp-logger/server.js
+kalle@dev-kalle:~$ sudo ss -ltnp 'sport = :31234'
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                           
+LISTEN 0      511        127.0.0.1:31234      0.0.0.0:*    users:(("node",pid=866601,fd=22))
+kalle@dev-kalle:~$ printf 'AppArmor protected message\n' | nc -N 127.0.0.1 31234
+kalle@dev-kalle:~$ sudo tail /var/lib/tcp-logger/received.log
+Hello world
+First line
+Second line
+Third line
+AppArmor protected message

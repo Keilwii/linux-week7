@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="993" height="211" viewBox="0 0 993 211">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="993" height="211" rx="9" fill="#1b1f2a"/>
+<rect width="993" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="993" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="496" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo systemctl restart tcp-logger.service</tspan></text>
+<text x="14" y="74" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">systemctl is-active tcp-logger.service</tspan></text>
+<text x="14" y="91" class="o" xml:space="preserve">active</text>
+<text x="14" y="108" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">PID=$(systemctl show -p MainPID --value tcp-logger.service); sudo cat /proc/$PID/attr/current; echo</tspan></text>
+<text x="14" y="125" class="o" xml:space="preserve">tcp-logger//&amp;unconfined (enforce)</text>
+<text x="14" y="142" class="o" xml:space="preserve"></text>
+<text x="14" y="159" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">printf 'after restart\n' | nc -N 127.0.0.1 31234; sleep 1; sudo tail -2 /var/lib/tcp-logger/received.log</tspan></text>
+<text x="14" y="176" class="o" xml:space="preserve">systemd test</text>
+<text x="14" y="193" class="o" xml:space="preserve">after restart</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1063" height="296" viewBox="0 0 1063 296">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="1063" height="296" rx="9" fill="#1b1f2a"/>
+<rect width="1063" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="1063" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="532" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo journalctl -k -b --since '-10min' | grep 'apparmor="DENIED"' | grep 'profile="tcp-logger"' | sed -E 's/^.*au</tspan></text>
+<text x="14" y="74" class="c" xml:space="preserve">dit: //' | tail -8</text>
+<text x="14" y="91" class="o" xml:space="preserve">type=1400 audit(1796975004.251:398): apparmor="DENIED" operation="open" class="file" profile="tcp-logger" name="/proc/version_signat</text>
+<text x="14" y="108" class="o" xml:space="preserve">ure" pid=866601 comm="node" requested_mask="r" denied_mask="r" fsuid=993 ouid=0</text>
+<text x="14" y="125" class="o" xml:space="preserve">type=1400 audit(1796975004.377:399): apparmor="DENIED" operation="open" class="file" profile="tcp-logger" name="/run/systemd/resolve</text>
+<text x="14" y="142" class="o" xml:space="preserve">/stub-resolv.conf" pid=866601 comm="node" requested_mask="r" denied_mask="r" fsuid=993 ouid=990</text>
+<text x="14" y="159" class="o" xml:space="preserve">type=1400 audit(1796975008.398:402): apparmor="DENIED" operation="open" class="file" profile="tcp-logger" name="/proc/version_signat</text>
+<text x="14" y="176" class="o" xml:space="preserve">ure" pid=866686 comm="node" requested_mask="r" denied_mask="r" fsuid=993 ouid=0</text>
+<text x="14" y="193" class="o" xml:space="preserve">type=1400 audit(1796975008.599:405): apparmor="DENIED" operation="open" class="file" profile="tcp-logger" name="/proc/version_signat</text>
+<text x="14" y="210" class="o" xml:space="preserve">ure" pid=866702 comm="node" requested_mask="r" denied_mask="r" fsuid=993 ouid=0</text>
+<text x="14" y="227" class="o" xml:space="preserve">type=1400 audit(1796975008.698:406): apparmor="DENIED" operation="open" class="file" profile="tcp-logger" name="/var/lib/tcp-logger/</text>
+<text x="14" y="244" class="o" xml:space="preserve">received.log" pid=866702 comm="node" requested_mask="r" denied_mask="r" fsuid=993 ouid=993</text>
+<text x="14" y="261" class="o" xml:space="preserve">type=1400 audit(1796975008.798:409): apparmor="DENIED" operation="open" class="file" profile="tcp-logger" name="/proc/version_signat</text>
+<text x="14" y="278" class="o" xml:space="preserve">ure" pid=866714 comm="node" requested_mask="r" denied_mask="r" fsuid=993 ouid=0</text>
+</svg>

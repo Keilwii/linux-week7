@@ -1,0 +1,2 @@
+kalle@dev-kalle:~$ sudo nft -f /etc/nftables.conf
+kalle@dev-kalle:~$ sudo nft insert rule inet firewall input ip saddr 192.0.2.123 tcp dport 8080 counter accept

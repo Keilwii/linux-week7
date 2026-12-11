@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="330" viewBox="0 0 656 330">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="656" height="330" rx="9" fill="#1b1f2a"/>
+<rect width="656" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="656" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="328" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo -u tcplogger aa-exec -p tcp-logger -- /usr/bin/node -e '</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve">    const fs = require("node:fs");</text>
+<text x="14" y="91" class="o" xml:space="preserve">    const fd = fs.openSync(</text>
+<text x="14" y="108" class="o" xml:space="preserve">        "/var/lib/tcp-logger/received.log",</text>
+<text x="14" y="125" class="o" xml:space="preserve">        fs.constants.O_WRONLY | fs.constants.O_APPEND</text>
+<text x="14" y="142" class="o" xml:space="preserve">    );</text>
+<text x="14" y="159" class="o" xml:space="preserve">    fs.writeSync(fd, "Append test\n");</text>
+<text x="14" y="176" class="o" xml:space="preserve">    fs.closeSync(fd);</text>
+<text x="14" y="193" class="o" xml:space="preserve">'</text>
+<text x="14" y="210" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo tail /var/lib/tcp-logger/received.log</tspan></text>
+<text x="14" y="227" class="o" xml:space="preserve">Hello world</text>
+<text x="14" y="244" class="o" xml:space="preserve">First line</text>
+<text x="14" y="261" class="o" xml:space="preserve">Second line</text>
+<text x="14" y="278" class="o" xml:space="preserve">Third line</text>
+<text x="14" y="295" class="o" xml:space="preserve">AppArmor protected message</text>
+<text x="14" y="312" class="o" xml:space="preserve">Append test</text>
+</svg>

@@ -1,0 +1,5 @@
+kalle@dev-kalle:~$ sudo nft -f /etc/nftables.conf
+kalle@dev-kalle:~$ sudo nft insert rule inet firewall input tcp dport 8080 counter reject with tcp reset
+kalle@dev-kalle:~$ sudo nft list chain inet firewall input | grep reset
+		tcp dport 8080 counter packets 1 bytes 60 reject with tcp reset
+kalle@dev-kalle:~$ sudo nft -f /etc/nftables.conf

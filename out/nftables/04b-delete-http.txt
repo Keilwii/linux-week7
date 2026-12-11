@@ -1,0 +1,3 @@
+kalle@dev-kalle:~$ sudo nft delete rule inet firewall input handle 15
+kalle@dev-kalle:~$ sudo nft -a list chain inet firewall input | grep 'dport 80' || echo 'no port 80 rule'
+no port 80 rule

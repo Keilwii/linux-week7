@@ -1,0 +1,3 @@
+kalle@dev-kalle:~$ sudo nft insert rule inet firewall input ip saddr 95.216.189.103 tcp dport 8080 counter accept
+kalle@dev-kalle:~$ sudo nft list chain inet firewall input | grep 8080
+		ip saddr 95.216.189.103 tcp dport 8080 counter packets 5 bytes 349 accept

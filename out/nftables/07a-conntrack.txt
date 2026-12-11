@@ -1,0 +1,13 @@
+kalle@dev-kalle:~$ sudo conntrack -L -p tcp 2>&1 | head -12
+tcp      6 64 TIME_WAIT src=185.65.133.102 dst=46.62.229.94 sport=52456 dport=22 src=46.62.229.94 dst=185.65.133.102 sport=22 dport=52456 [ASSURED] mark=0 use=1
+tcp      6 5 TIME_WAIT src=186.239.41.74 dst=46.62.229.94 sport=60621 dport=22 src=46.62.229.94 dst=186.239.41.74 sport=22 dport=60621 [ASSURED] mark=0 use=1
+tcp      6 61 TIME_WAIT src=185.65.133.102 dst=46.62.229.94 sport=52448 dport=22 src=46.62.229.94 dst=185.65.133.102 sport=22 dport=52448 [ASSURED] mark=0 use=1
+tcp      6 98 TIME_WAIT src=95.216.189.103 dst=46.62.229.94 sport=43158 dport=8080 src=46.62.229.94 dst=95.216.189.103 sport=8080 dport=43158 [ASSURED] mark=0 use=1
+tcp      6 21 TIME_WAIT src=185.65.133.102 dst=46.62.229.94 sport=52372 dport=22 src=46.62.229.94 dst=185.65.133.102 sport=22 dport=52372 [ASSURED] mark=0 use=1
+tcp      6 40 TIME_WAIT src=185.65.133.102 dst=46.62.229.94 sport=52414 dport=22 src=46.62.229.94 dst=185.65.133.102 sport=22 dport=52414 [ASSURED] mark=0 use=1
+tcp      6 109 TIME_WAIT src=185.65.133.102 dst=46.62.229.94 sport=52514 dport=22 src=46.62.229.94 dst=185.65.133.102 sport=22 dport=52514 [ASSURED] mark=0 use=1
+tcp      6 86 TIME_WAIT src=185.65.133.102 dst=46.62.229.94 sport=52484 dport=22 src=46.62.229.94 dst=185.65.133.102 sport=22 dport=52484 [ASSURED] mark=0 use=1
+tcp      6 52 TIME_WAIT src=95.216.189.103 dst=46.62.229.94 sport=53308 dport=80 src=46.62.229.94 dst=95.216.189.103 sport=80 dport=53308 [ASSURED] mark=0 use=1
+tcp      6 102 TIME_WAIT src=185.65.133.102 dst=46.62.229.94 sport=52507 dport=22 src=46.62.229.94 dst=185.65.133.102 sport=22 dport=52507 [ASSURED] mark=0 use=1
+tcp      6 98 TIME_WAIT src=185.65.133.102 dst=46.62.229.94 sport=52502 dport=22 src=46.62.229.94 dst=185.65.133.102 sport=22 dport=52502 [ASSURED] mark=0 use=1
+tcp      6 66 TIME_WAIT src=185.65.133.102 dst=46.62.229.94 sport=52459 dport=22 src=46.62.229.94 dst=185.65.133.102 sport=22 dport=52459 [ASSURED] mark=0 use=1

@@ -1,0 +1,14 @@
+kalle@dev-kalle:~$ sudo -u tcplogger aa-exec -p tcp-logger -- /usr/bin/node -e '
+    console.log(require("node:fs").readFileSync(
+        "/var/lib/tcp-logger/received.log", "utf8"
+    ));
+' 2>&1 | grep -vE '^ +at |^Node.js v|^$'
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+Error: EACCES: permission denied, open '/var/lib/tcp-logger/received.log'
+  errno: -13,
+  code: 'EACCES',
+  syscall: 'open',
+  path: '/var/lib/tcp-logger/received.log'
+}

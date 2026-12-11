@@ -1,0 +1,4 @@
+kalle@kallebot:~$ nc -vz -w 3 "$SERVER" 22
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+Ncat: Connected to 46.62.229.94:22.
+Ncat: 0 bytes sent, 0 bytes received in 0.01 seconds.

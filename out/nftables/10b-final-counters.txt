@@ -1,0 +1,20 @@
+kalle@dev-kalle:~$ sudo nft list chain inet firewall input | grep -E 'dport|saddr|drop'
+		type filter hook input priority filter; policy drop;
+		tcp dport 22 counter packets 87 bytes 17160 accept
+		ct state invalid counter packets 0 bytes 0 drop
+		meta nfproto ipv4 udp sport 67 udp dport 68 counter packets 0 bytes 0 accept
+		meta nfproto ipv6 udp sport 547 udp dport 546 counter packets 0 bytes 0 accept
+		tcp dport { 80, 443 } counter packets 3 bytes 180 accept
+		ip saddr 95.216.189.103 tcp dport 8080 counter packets 2 bytes 120 accept
+		ip saddr 95.216.189.103 tcp dport 3306 counter packets 0 bytes 0 accept
+		counter packets 12 bytes 619 drop
+kalle@dev-kalle:~$ curl -s -o /dev/null -w 'local check /viikko2/: %{http_code}\n' http://127.0.0.1/viikko2/
+local check /viikko2/: 200
+kalle@dev-kalle:~$ sudo nft list tables
+table ip nat
+table ip filter
+table inet f2b-table
+table ip6 nat
+table ip6 filter
+table ip raw
+table inet firewall

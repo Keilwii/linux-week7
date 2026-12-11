@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="977" height="1656" viewBox="0 0 977 1656">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="977" height="1656" rx="9" fill="#1b1f2a"/>
+<rect width="977" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="977" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="488" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">cat /etc/nftables.conf</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve">#!/usr/sbin/nft -f</text>
+<text x="14" y="91" class="k" xml:space="preserve"># Server A (dev-kalle, 46.62.229.94): final firewall, week 7 section 10.</text>
+<text x="14" y="108" class="k" xml:space="preserve"># Loaded at boot by nftables.service. Only this table is replaced on reload,</text>
+<text x="14" y="125" class="k" xml:space="preserve"># Docker's and fail2ban's own tables are not touched.</text>
+<text x="14" y="142" class="o" xml:space="preserve"></text>
+<text x="14" y="159" class="o" xml:space="preserve">define SERVER_B = 95.216.189.103</text>
+<text x="14" y="176" class="o" xml:space="preserve"></text>
+<text x="14" y="193" class="o" xml:space="preserve">table inet firewall</text>
+<text x="14" y="210" class="o" xml:space="preserve">delete table inet firewall</text>
+<text x="14" y="227" class="o" xml:space="preserve"></text>
+<text x="14" y="244" class="o" xml:space="preserve">table inet firewall {</text>
+<text x="14" y="261" class="o" xml:space="preserve">    chain input {</text>
+<text x="14" y="278" class="o" xml:space="preserve">        type filter hook input priority 0; policy drop;</text>
+<text x="14" y="295" class="o" xml:space="preserve"></text>
+<text x="14" y="312" class="o" xml:space="preserve">        # loopback (nginx -&gt; gunicorn/docker-proxy/mariadb on this machine)</text>
+<text x="14" y="329" class="o" xml:space="preserve">        iifname "lo" counter accept</text>
+<text x="14" y="346" class="o" xml:space="preserve"></text>
+<text x="14" y="363" class="o" xml:space="preserve">        # SSH from everywhere, IPv4 and IPv6, before the invalid-state drop</text>
+<text x="14" y="380" class="o" xml:space="preserve">        tcp dport 22 counter accept</text>
+<text x="14" y="397" class="o" xml:space="preserve"></text>
+<text x="14" y="414" class="o" xml:space="preserve">        ct state established,related counter accept</text>
+<text x="14" y="431" class="o" xml:space="preserve">        ct state invalid counter drop</text>
+<text x="14" y="448" class="o" xml:space="preserve"></text>
+<text x="14" y="465" class="o" xml:space="preserve">        meta l4proto icmp counter accept</text>
+<text x="14" y="482" class="o" xml:space="preserve">        meta l4proto ipv6-icmp counter accept</text>
+<text x="14" y="499" class="o" xml:space="preserve"></text>
+<text x="14" y="516" class="o" xml:space="preserve">        # DHCP replies</text>
+<text x="14" y="533" class="o" xml:space="preserve">        meta nfproto ipv4 udp sport 67 udp dport 68 counter accept</text>
+<text x="14" y="550" class="o" xml:space="preserve">        meta nfproto ipv6 udp sport 547 udp dport 546 counter accept</text>
+<text x="14" y="567" class="o" xml:space="preserve"></text>
+<text x="14" y="584" class="o" xml:space="preserve">        # web from everywhere, IPv4 and IPv6</text>
+<text x="14" y="601" class="o" xml:space="preserve">        tcp dport { 80, 443 } counter accept</text>
+<text x="14" y="618" class="o" xml:space="preserve"></text>
+<text x="14" y="635" class="o" xml:space="preserve">        # test web server on 8080 only from server B</text>
+<text x="14" y="652" class="o" xml:space="preserve">        ip saddr $SERVER_B tcp dport 8080 counter accept</text>
+<text x="14" y="669" class="o" xml:space="preserve"></text>
+<text x="14" y="686" class="o" xml:space="preserve">        # week 4: MariaDB replication, only server B (was a ufw rule before)</text>
+<text x="14" y="703" class="o" xml:space="preserve">        ip saddr $SERVER_B tcp dport 3306 counter accept</text>
+<text x="14" y="720" class="o" xml:space="preserve"></text>
+<text x="14" y="737" class="o" xml:space="preserve">        # everything else: log at most 5/s and drop</text>
+<text x="14" y="754" class="o" xml:space="preserve">        limit rate 5/second burst 10 packets log prefix "NFT-DROP: "</text>
+<text x="14" y="771" class="o" xml:space="preserve">        counter drop</text>
+<text x="14" y="788" class="o" xml:space="preserve">    }</text>
+<text x="14" y="805" class="o" xml:space="preserve"></text>
+<text x="14" y="822" class="o" xml:space="preserve">    chain forward {</text>
+<text x="14" y="839" class="o" xml:space="preserve">        type filter hook forward priority 0; policy drop;</text>
+<text x="14" y="856" class="o" xml:space="preserve">        # only the Docker bridge (SearXNG container) is forwarded</text>
+<text x="14" y="873" class="o" xml:space="preserve">        iifname "docker0" counter accept</text>
+<text x="14" y="890" class="o" xml:space="preserve">        oifname "docker0" ct state established,related counter accept</text>
+<text x="14" y="907" class="o" xml:space="preserve">    }</text>
+<text x="14" y="924" class="o" xml:space="preserve"></text>
+<text x="14" y="941" class="o" xml:space="preserve">    chain output {</text>
+<text x="14" y="958" class="o" xml:space="preserve">        type filter hook output priority 0; policy accept;</text>
+<text x="14" y="975" class="o" xml:space="preserve">    }</text>
+<text x="14" y="992" class="o" xml:space="preserve">}</text>
+<text x="14" y="1009" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo nft -c -f /etc/nftables.conf &amp;&amp; echo syntax ok</tspan></text>
+<text x="14" y="1026" class="o" xml:space="preserve">syntax ok</text>
+<text x="14" y="1043" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">cat /etc/systemd/system/nftables.service.d/override.conf</tspan></text>
+<text x="14" y="1060" class="k" xml:space="preserve"># /etc/systemd/system/nftables.service.d/override.conf</text>
+<text x="14" y="1077" class="k" xml:space="preserve"># Ubuntu's nftables.service runs "nft flush ruleset" on stop/restart, which would also</text>
+<text x="14" y="1094" class="k" xml:space="preserve"># wipe Docker's NAT rules (week 6 SearXNG) and fail2ban's table. Remove only our own table.</text>
+<text x="14" y="1111" class="o" xml:space="preserve">[Service]</text>
+<text x="14" y="1128" class="o" xml:space="preserve">ExecStop=</text>
+<text x="14" y="1145" class="o" xml:space="preserve">ExecStop=/usr/sbin/nft delete table inet firewall</text>
+<text x="14" y="1162" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo systemctl daemon-reload</tspan></text>
+<text x="14" y="1179" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo systemctl enable --now nftables</tspan></text>
+<text x="14" y="1196" class="o" xml:space="preserve">Created symlink '/etc/systemd/system/sysinit.target.wants/nftables.service' → '/usr/lib/systemd/system/nftables.service'.</text>
+<text x="14" y="1213" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo systemctl reload nftables</tspan></text>
+<text x="14" y="1230" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">systemctl status nftables --no-pager | head -8</tspan></text>
+<text x="14" y="1247" class="o" xml:space="preserve">● nftables.service - nftables</text>
+<text x="14" y="1264" class="o" xml:space="preserve">     Loaded: loaded (/usr/lib/systemd/system/nftables.service; enabled; preset: enabled)</text>
+<text x="14" y="1281" class="o" xml:space="preserve">    Drop-In: /etc/systemd/system/nftables.service.d</text>
+<text x="14" y="1298" class="o" xml:space="preserve">             └─override.conf</text>
+<text x="14" y="1315" class="o" xml:space="preserve">     Active: active (exited) since Fri 2026-12-11 07:45:46 UTC; 99ms ago</text>
+<text x="14" y="1332" class="o" xml:space="preserve"> Invocation: 6d676ec2971b4e55b41b36edc733c4e9</text>
+<text x="14" y="1349" class="o" xml:space="preserve">       Docs: man:nft(8)</text>
+<text x="14" y="1366" class="o" xml:space="preserve">             http://wiki.nftables.org</text>
+<text x="14" y="1383" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">systemctl cat nftables | grep -E '^(Exec|Before|Wants)'</tspan></text>
+<text x="14" y="1400" class="o" xml:space="preserve">Wants=network-pre.target</text>
+<text x="14" y="1417" class="o" xml:space="preserve">Before=network-pre.target shutdown.target</text>
+<text x="14" y="1434" class="o" xml:space="preserve">ExecStart=/usr/sbin/nft -f /etc/nftables.conf</text>
+<text x="14" y="1451" class="o" xml:space="preserve">ExecReload=/usr/sbin/nft -f /etc/nftables.conf</text>
+<text x="14" y="1468" class="o" xml:space="preserve">ExecStop=/usr/sbin/nft flush ruleset</text>
+<text x="14" y="1485" class="o" xml:space="preserve">ExecStop=</text>
+<text x="14" y="1502" class="o" xml:space="preserve">ExecStop=/usr/sbin/nft delete table inet firewall</text>
+<text x="14" y="1519" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">sudo systemctl restart nftables &amp;&amp; sudo nft list tables</tspan></text>
+<text x="14" y="1536" class="o" xml:space="preserve">table ip nat</text>
+<text x="14" y="1553" class="o" xml:space="preserve">table ip filter</text>
+<text x="14" y="1570" class="o" xml:space="preserve">table inet f2b-table</text>
+<text x="14" y="1587" class="o" xml:space="preserve">table ip6 nat</text>
+<text x="14" y="1604" class="o" xml:space="preserve">table ip6 filter</text>
+<text x="14" y="1621" class="o" xml:space="preserve">table ip raw</text>
+<text x="14" y="1638" class="o" xml:space="preserve">table inet firewall</text>
+</svg>

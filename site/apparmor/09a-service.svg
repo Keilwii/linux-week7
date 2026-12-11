@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="507" height="415" viewBox="0 0 507 415">
+<style>text{font-family:Menlo,"DejaVu Sans Mono",Consolas,monospace;font-size:13px;white-space:pre}.o{fill:#d6dbe6}.u{fill:#7ee787;font-weight:bold}.p{fill:#79c0ff;font-weight:bold}.c{fill:#f0f3f9}.k{fill:#8b93a7;font-style:italic}.t{fill:#aab2c5;font-size:12px}</style>
+<rect width="507" height="415" rx="9" fill="#1b1f2a"/>
+<rect width="507" height="30" rx="9" fill="#2c3242"/>
+<rect y="21" width="507" height="9" fill="#2c3242"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="254" y="19" text-anchor="middle" class="t">kalle@dev-kalle: ~  (server A)</text>
+<text x="14" y="57" xml:space="preserve"><tspan class="u">kalle@dev-kalle</tspan><tspan class="o">:</tspan><tspan class="p">~</tspan><tspan class="o">$ </tspan><tspan class="c">cat /etc/systemd/system/tcp-logger.service</tspan></text>
+<text x="14" y="74" class="o" xml:space="preserve">[Unit]</text>
+<text x="14" y="91" class="o" xml:space="preserve">Description=AppArmor protected Node.js TCP logger</text>
+<text x="14" y="108" class="o" xml:space="preserve">After=network.target apparmor.service</text>
+<text x="14" y="125" class="o" xml:space="preserve">Requires=apparmor.service</text>
+<text x="14" y="142" class="o" xml:space="preserve">ConditionSecurity=apparmor</text>
+<text x="14" y="159" class="o" xml:space="preserve"></text>
+<text x="14" y="176" class="o" xml:space="preserve">[Service]</text>
+<text x="14" y="193" class="o" xml:space="preserve">Type=simple</text>
+<text x="14" y="210" class="o" xml:space="preserve">User=tcplogger</text>
+<text x="14" y="227" class="o" xml:space="preserve">Group=tcplogger</text>
+<text x="14" y="244" class="o" xml:space="preserve">WorkingDirectory=/opt/tcp-logger</text>
+<text x="14" y="261" class="o" xml:space="preserve">AppArmorProfile=tcp-logger</text>
+<text x="14" y="278" class="o" xml:space="preserve">ExecStart=/usr/bin/node /opt/tcp-logger/server.js</text>
+<text x="14" y="295" class="o" xml:space="preserve">NoNewPrivileges=true</text>
+<text x="14" y="312" class="o" xml:space="preserve">CapabilityBoundingSet=</text>
+<text x="14" y="329" class="o" xml:space="preserve">Restart=on-failure</text>
+<text x="14" y="346" class="o" xml:space="preserve">RestartSec=5</text>
+<text x="14" y="363" class="o" xml:space="preserve"></text>
+<text x="14" y="380" class="o" xml:space="preserve">[Install]</text>
+<text x="14" y="397" class="o" xml:space="preserve">WantedBy=multi-user.target</text>
+</svg>
