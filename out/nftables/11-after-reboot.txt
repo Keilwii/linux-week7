@@ -1,0 +1,12 @@
+kalle@dev-kalle:~$ uptime -p; systemctl is-enabled nftables; systemctl is-active nftables docker fail2ban nginx tcp-logger ufw
+up 1 minute
+enabled
+active
+active
+active
+active
+active
+inactive
+kalle@dev-kalle:~$ ss -tn state established "( sport = :3306 )"
+Recv-Q Send-Q Local Address:Port   Peer Address:Port 
+0      0       46.62.229.94:3306 95.216.189.103:56016

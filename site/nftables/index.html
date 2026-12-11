@@ -87,6 +87,9 @@
         <p>Final test from B: 22, 80, 443 and 8080 open, 9090 filtered, UDP 5000 dropped (and logged above), ping works. From any other address 8080 and 3306 time out.</p>
         <a href="b15.svg"><img src="b15.svg" alt="b15" loading="lazy"></a>
         <a href="10b-final-counters.svg"><img src="10b-final-counters.svg" alt="10b-final-counters" loading="lazy"></a>
+        <p><strong>Reboot test.</strong> After <code>sudo reboot</code> the firewall was loaded by <code>nftables.service</code> at boot, ufw stays off, and Docker, fail2ban, nginx, the AppArmor logger and the replication from B came back. From B: 22, 80, 443 and 3306 open, 8080 <em>closed</em> (allowed for B, but the temporary test server is gone), 9090 filtered. From anywhere else 8080 and 3306 time out.</p>
+        <a href="11-after-reboot.svg"><img src="11-after-reboot.svg" alt="11-after-reboot" loading="lazy"></a>
+        <a href="b16.svg"><img src="b16.svg" alt="b16" loading="lazy"></a>
     </section>
 </body>
 </html>

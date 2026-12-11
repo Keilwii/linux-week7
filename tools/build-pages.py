@@ -152,7 +152,12 @@ nft = page('Task B: nftables', '<p>The course nftables exercise. Protected serve
         ('i', '09-10-final'), ('i', '10-final-ruleset'),
         ('p', 'Final test from B: 22, 80, 443 and 8080 open, 9090 filtered, UDP 5000 dropped (and logged above), '
               'ping works. From any other address 8080 and 3306 time out.'),
-        ('i', 'b15'), ('i', '10b-final-counters')]),
+        ('i', 'b15'), ('i', '10b-final-counters'),
+        ('p', '<strong>Reboot test.</strong> After <code>sudo reboot</code> the firewall was loaded by '
+              '<code>nftables.service</code> at boot, ufw stays off, and Docker, fail2ban, nginx, the AppArmor logger '
+              'and the replication from B came back. From B: 22, 80, 443 and 3306 open, 8080 <em>closed</em> (allowed '
+              'for B, but the temporary test server is gone), 9090 filtered. From anywhere else 8080 and 3306 time out.'),
+        ('i', '11-after-reboot'), ('i', 'b16')]),
 ])
 
 (ROOT / 'site/apparmor/index.html').write_text(apparmor)
